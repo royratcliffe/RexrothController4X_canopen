@@ -2,6 +2,6 @@
 {attribute 'qualified_only'}
 {attribute 'strict'}
 TYPE SdoReq_te : (
-		nil := 0
+		NIL_E := 0
 	) USINT;
 END_TYPE

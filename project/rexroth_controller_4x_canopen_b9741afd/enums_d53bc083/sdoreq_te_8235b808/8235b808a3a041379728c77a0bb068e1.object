@@ -57,7 +57,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'qualified_only'}\n{attribute 'strict'}\nTYPE SdoReq_te : (\n\t\tnil := 0\n\t) USINT;\nEND_TYPE\n",
+                  "TextBlobForSerialisation": "(string){attribute 'qualified_only'}\n{attribute 'strict'}\nTYPE SdoReq_te : (\n\t\tNIL_E := 0\n\t) USINT;\nEND_TYPE\n",
                   "LineInfoPersistence": "(string)8235b808-a3a0-4137-9728-c77a0bb068e1_Decl_LineIds"
                 }
               }
