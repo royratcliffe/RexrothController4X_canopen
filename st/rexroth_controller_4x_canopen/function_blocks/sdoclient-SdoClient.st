@@ -1,0 +1,8 @@
+(* --- Interface --- *)
+FUNCTION_BLOCK SdoClient
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+END_VAR
