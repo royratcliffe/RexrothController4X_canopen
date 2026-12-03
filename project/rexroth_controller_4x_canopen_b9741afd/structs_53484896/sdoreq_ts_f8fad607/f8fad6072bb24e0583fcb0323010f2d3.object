@@ -1,0 +1,78 @@
+{
+  "payload": {
+    "meta": {
+      "Graph": {
+        "@Type": "81297157",
+        "@Value": {
+          "Guid": "(Guid)f8fad607-2bb2-4e05-83fc-b0323010f2d3",
+          "ParentGuid": "(Guid)00000000-0000-0000-0000-000000000000",
+          "Name": "(string)SdoReq_ts",
+          "Properties": {
+            "@Type": "2c41fa04:IDictionary",
+            "@Value": [
+              {
+                "@Key": "(Guid)829a18f2-c514-4f6e-9634-1df173429203",
+                "@Value": {
+                  "@Type": "829a18f2",
+                  "@Value": {
+                    "ParentObjects": {
+                      "@Type": "fa2ee218:IDictionary",
+                      "@Value": [
+                        {
+                          "@Key": "(Guid)21af5390-2942-461a-bf89-951aaf6999f1",
+                          "@Value": "(Guid)53484896-97ba-4b83-97bd-f70950095926"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "TypeGuid": "(Guid)2db5746d-d284-4425-9f7f-2663a34b0ebc",
+          "EmbeddedTypeGuids": {
+            "@Type": "[Guid]",
+            "@Value": [
+              "(Guid)a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+            ]
+          }
+        }
+      },
+      "TypeInfos": {
+        "2c41fa04": "{2c41fa04-1834-41c1-816e-303c7aa2c05b}",
+        "81297157": "{81297157-7ec9-45ce-845e-84cab2b88ade}",
+        "829a18f2": "{829a18f2-c514-4f6e-9634-1df173429203}",
+        "fa2ee218": "{fa2ee218-a39b-4b6d-b249-49dbddbd168a}",
+        "Guid": "System.Guid",
+        "string": "System.String"
+      }
+    },
+    "object": {
+      "Graph": {
+        "@Type": "2db5746d",
+        "@Value": {
+          "Interface": {
+            "@Type": "a9ed5b7e",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)TYPE SdoReq_ts : STRUCT\n\t\t// Indicates the CAN channel.\n\t\t// Possible values: \n\t\t// - BDS_CAN_1_D(0)\n\t\t// - BDS_CAN_2_D(1)\n\t\t// - BDS_CAN_3_D(2)\n\t\tcanChnl_e : bds_canopen_Chnl_te;\n\t\t// Indicates the Node-ID from which object data of object dictionary of that node is to be read.\n\t\t// For Accessing local object, use Own Node ID in NodeID_u8.\n\t\t// Possible values 1 to 127.\n\t\tnodeId_u8 : USINT;\n\t\t// Main Index of object to be accessed.\n\t\tindex_u16 : UINT;\n\t\t// SubIndex of Object to be accessed.\n\t\tsubIndex_u8 : USINT;\n\t\t// Enable or Disable of Query After a parameter access has concluded.This parameter must absolutely be set to FALSE to release the internal resources.\n\t\t// Possible values:\n\t\t// TRUE or FALSE\n\t\tenable_l : BOOL;\n\t\t// Pointer to Buffer to which Read data to be copied.\n\t\tdata_pu8 : POINTER TO USINT;\n\t\t// Size of Data to be read.\n\t\tdatalength_u32 : UDINT;\n\t\t// Timeout for SDO request.\n\t\ttimeout_u32 : UDINT;\n\t\t// remote access,on sdo request completion of request Abort codes are updated in errInfo_u32 as per CiA-301 specification.\n\t\terrInfo_u32 : POINTER TO UDINT;\n\t\t// Type of Object data (Numeric or String).\n\t\t// Possible values\n\t\t// - BDS_CANOPEN_SDO_NUM_OBJ (0x80F)\n\t\t// - BDS_CANOPEN_SDO_NONNUM_OBJ (0x7F)\n\t\tobjType_u8 : USINT;\n\tEND_STRUCT\nEND_TYPE\n",
+                  "LineInfoPersistence": "(string)f8fad607-2bb2-4e05-83fc-b0323010f2d3_Decl_LineIds"
+                }
+              }
+            }
+          },
+          "UniqueIdGenerator": "(string)70"
+        }
+      },
+      "TypeInfos": {
+        "2db5746d": "{2db5746d-d284-4425-9f7f-2663a34b0ebc}",
+        "a9ed5b7e": "{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}",
+        "f3878285": "{f3878285-8e4f-490b-bb1b-9acbb7eb04db}",
+        "string": "System.String"
+      }
+    }
+  },
+  "FormatVersion": "1.0"
+}
