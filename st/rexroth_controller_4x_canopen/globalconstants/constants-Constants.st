@@ -1,4 +1,5 @@
 (* --- Interface --- *)
+{attribute 'analysis' := '-43'}
 {attribute 'conditionalshow'}
 {attribute 'conditionalshow' := 'DevMode'}
 {attribute 'hide'}
