@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)",
+                  "TextBlobForSerialisation": "(string)ENO := FALSE;\n\n(* Do nothing if not enabled by the EN input. *)\nIF NOT EN THEN\n\tRETURN;\nEND_IF\n\n(* Do nothing if there is no request in the queue. *)\nIF sdoReq_e = RC4X.CANNY.CONS_NIL THEN\n\tRETURN;\nEND_IF\n\nsdoReq_ps := ADR(SdoReq.g_as[sdoReq_e AND RC4X.CANNY.CONS_MAX]);\n\n(* Check the structure pointer for static analysis.\n   In practice, this should never fail. *)\nIF sdoReq_ps = 0 THEN\n\tRETURN;\nEND_IF\n\n(* Cycle the current SDO operation. Typically, the operation starts with\n   \"enable\" as TRUE. It becomes FALSE *after* the request is no longer\n   in-progress. *)\nCASE sdoReq_ps^.fun_e OF\nSdoFun_te.write: fanOut_l      := writeSdoReq(sdoReq_ps);\nSdoFun_te.read: fanOut_l       := readSdoReq(sdoReq_ps);\nSdoFun_te.writeLocal: fanOut_l := writeSdoReq(sdoReq_ps);\nSdoFun_te.readLocal: fanOut_l  := readSdoReq(sdoReq_ps);\nEND_CASE\n\nreqInProg_l := sdoReq_ps^.status_e = bds_canopen_sdoClientReqStatus_te.BDS_CANOPEN_SDO_REQ_IN_PROG_E;\n\n(* Update the ENO output based on the current status of the SDO request.\n   ENO means that the current SDO request is still in progress. Disable\n   the request if it is no longer in progress. Let the next cycle see\n   the completed request as disabled, and only then move on to the next\n   request in the queue. *)\nIF sdoReq_ps^.enable_l THEN\n\tIF reqInProg_l THEN\n\t\tENO := TRUE;\n\tELSE\n\t\tsdoReq_ps^.enable_l := FALSE;\n\tEND_IF\nELSE\n\thead := SdoReq.g_heap.cdr(head);\nEND_IF\n\nIF fanOut_l THEN\n\tFanOutReqInProg(reqInProg_l, sdoReq_e);\nEND_IF\n",
                   "LineInfoPersistence": "(string)2b01101c-a38d-46d2-9422-ced71158e51c_Impl_LineIds"
                 }
               }
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION_BLOCK SdoClient\nVAR_INPUT\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)FUNCTION_BLOCK SdoClient\nVAR_INPUT\n\tEN : BOOL;\nEND_VAR\nVAR_OUTPUT\n\tENO : BOOL;\nEND_VAR\nVAR\n\thead : SdoReq_t;\nEND_VAR\nVAR_TEMP\n\tsdoReq_e    : SdoReq_t := head;\n\tsdoReq_ps   : POINTER TO SdoReq_ts;\n\tfanOut_l    : BOOL;\n\treqInProg_l : BOOL;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)2b01101c-a38d-46d2-9422-ced71158e51c_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)23",
+          "UniqueIdGenerator": "(string)850",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

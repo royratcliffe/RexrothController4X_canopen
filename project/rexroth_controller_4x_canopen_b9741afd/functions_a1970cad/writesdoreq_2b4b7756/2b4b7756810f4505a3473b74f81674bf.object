@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)IF sdoReq = 0 THEN\n\twriteSdoReq := FALSE;\n\tRETURN;\nEND_IF\n\nsdoReq^.status_e := bds_canopen_sdoRead(sdoReq^.canChnl_e,\n\t                                    sdoReq^.nodeId_u8,\n\t                                    sdoReq^.index_u16,\n\t                                    sdoReq^.subIndex_u8,\n\t                                    sdoReq^.enable_l,\n\t                                    ADR(sdoReq^.data_au8),\n\t                                    sdoReq^.datalength_u32,\n\t                                    sdoReq^.timeout_u32,\n\t                                    ADR(sdoReq^.errInfo_u32),\n\t                                    sdoReq^.objType_u8);\n\nwriteSdoReq := TRUE;\n",
+                  "TextBlobForSerialisation": "(string)IF sdoReq = 0 THEN\n\twriteSdoReq := FALSE;\n\tRETURN;\nEND_IF\n\nsdoReq^.status_e := bds_canopen_sdoRead(sdoReq^.canChnl_e,\n\t                                    sdoReq^.nodeId_u8,\n\t                                    sdoReq^.index_u16,\n\t                                    sdoReq^.subIndex_u8,\n\t                                    sdoReq^.enable_l,\n\t                                    ADR(sdoReq^.data_au8[0]),\n\t                                    sdoReq^.datalength_u32,\n\t                                    sdoReq^.timeout_u32,\n\t                                    ADR(sdoReq^.errInfo_u32),\n\t                                    sdoReq^.objType_u8);\n\nwriteSdoReq := TRUE;\n",
                   "LineInfoPersistence": "(string)2b4b7756-810f-4505-a347-3b74f81674bf_Impl_LineIds"
                 }
               }

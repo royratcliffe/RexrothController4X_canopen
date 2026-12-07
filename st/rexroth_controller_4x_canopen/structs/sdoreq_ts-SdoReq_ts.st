@@ -2,6 +2,8 @@
 TYPE SdoReq_ts : STRUCT
 		/// SDO request status.
 		status_e : bds_canopen_sdoClientReqStatus_te;
+		/// SDO function to apply.
+		fun_e : SdoFun_te;
 		/// CAN channel.
 		/// Possible values: 
 		/// - BDS_CAN_1_D(0)
@@ -20,7 +22,7 @@ TYPE SdoReq_ts : STRUCT
 		/// Set to FALSE after completion to release internal resources.
 		/// Possible values: TRUE or FALSE.
 		enable_l : BOOL;
-		/// Data buffer.
+		/// Zero-based data buffer.
 		data_au8 : ARRAY[0..7] OF USINT;
 		/// Number of bytes to read or write.
 		datalength_u32 : UDINT;
