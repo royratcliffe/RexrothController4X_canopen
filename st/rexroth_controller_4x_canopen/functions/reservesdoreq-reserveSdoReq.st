@@ -11,7 +11,7 @@ tail := SdoReq.g_heap.collect();
 
 IF tail <> RC4X.CANNY.CONS_NIL THEN
 	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].status_e       := bds_canopen_sdoClientReqStatus_te.BDS_CANOPEN_SDO_NO_REQUEST_E;
-	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].canChnl_e      := bds_canopen_Chnl_te.BDS_CAN_NBR_E;
+	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].chnl_e         := bds_canopen_Chnl_te.BDS_CAN_NBR_E;
 	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].nodeId_u8      := 16#00;
 	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].index_u16      := 16#0000;
 	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].subIndex_u8    := 16#00;
@@ -24,7 +24,7 @@ IF tail <> RC4X.CANNY.CONS_NIL THEN
 	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].data_au8[5]    := 16#00;
 	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].data_au8[6]    := 16#00;
 	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].data_au8[7]    := 16#00;
-	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].datalength_u32 := 0;
+	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].dataLength_u32 := 0;
 	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].timeout_u32    := 0;
 	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].errInfo_u32    := 0;
 	SdoReq.g_as[tail AND RC4X.CANNY.CONS_MAX].objType_u8     := BDS_CANOPEN_SDO_NUM_OBJ;
