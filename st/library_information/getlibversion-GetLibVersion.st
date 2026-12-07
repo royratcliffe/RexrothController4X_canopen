@@ -8,4 +8,4 @@ END_VAR
 GetLibVersion.uiMajor := 0;
 GetLibVersion.uiMinor := 0;
 GetLibVersion.uiServicePack := 1;
-GetLibVersion.uiPatch := 0;
+GetLibVersion.uiPatch := 3;
