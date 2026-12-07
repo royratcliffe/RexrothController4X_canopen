@@ -4,9 +4,9 @@
       "Graph": {
         "@Type": "81297157",
         "@Value": {
-          "Guid": "(Guid)2b4b7756-810f-4505-a347-3b74f81674bf",
+          "Guid": "(Guid)1a0ffdb8-b5ff-439b-b877-395a5aa3a8b6",
           "ParentGuid": "(Guid)00000000-0000-0000-0000-000000000000",
-          "Name": "(string)writeSdoReq",
+          "Name": "(string)adrOfSdoReq",
           "Properties": {
             "@Type": "2c41fa04:IDictionary",
             "@Value": [
@@ -62,8 +62,8 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)IF sdoReq = 0 THEN\n\twriteSdoReq := FALSE;\n\tRETURN;\nEND_IF\n\nsdoReq^.status_e := bds_canopen_sdoRead(sdoReq^.canChnl_e,\n\t                                    sdoReq^.nodeId_u8,\n\t                                    sdoReq^.index_u16,\n\t                                    sdoReq^.subIndex_u8,\n\t                                    sdoReq^.enable_l,\n\t                                    ADR(sdoReq^.data_au8[0]),\n\t                                    sdoReq^.datalength_u32,\n\t                                    sdoReq^.timeout_u32,\n\t                                    ADR(sdoReq^.errInfo_u32),\n\t                                    sdoReq^.objType_u8);\n\nwriteSdoReq := TRUE;\n",
-                  "LineInfoPersistence": "(string)2b4b7756-810f-4505-a347-3b74f81674bf_Impl_LineIds"
+                  "TextBlobForSerialisation": "(string)IF sdoReq_e = SdoReq_te.NIL_E THEN\n\tadrOfSdoReq := 0;\nELSE\n\tadrOfSdoReq := ADR(SdoReq.g_as[sdoReq_e AND RC4X.CANNY.CONS_MAX]);\nEND_IF\n",
+                  "LineInfoPersistence": "(string)1a0ffdb8-b5ff-439b-b877-395a5aa3a8b6_Impl_LineIds"
                 }
               }
             }
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION writeSdoReq : BOOL\nVAR_INPUT\n\tsdoReq : POINTER TO SdoReq_ts;\nEND_VAR\n",
-                  "LineInfoPersistence": "(string)2b4b7756-810f-4505-a347-3b74f81674bf_Decl_LineIds"
+                  "TextBlobForSerialisation": "(string)FUNCTION adrOfSdoReq : POINTER TO SdoReq_ts\nVAR_INPUT\n\tsdoReq_e : SdoReq_t;\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)1a0ffdb8-b5ff-439b-b877-395a5aa3a8b6_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)192",
+          "UniqueIdGenerator": "(string)51",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"
