@@ -9,7 +9,7 @@ TYPE SdoReq_ts : STRUCT
 		/// - BDS_CAN_1_D(0)
 		/// - BDS_CAN_2_D(1)
 		/// - BDS_CAN_3_D(2)
-		canChnl_e : bds_canopen_Chnl_te;
+		chnl_e : bds_canopen_Chnl_te;
 		/// Node-ID of the node whose object dictionary entry is to be accessed.
 		/// For local objects, use the own node ID.
 		/// Range: 1 to 127.
@@ -25,7 +25,7 @@ TYPE SdoReq_ts : STRUCT
 		/// Zero-based data buffer.
 		data_au8 : ARRAY[0..7] OF USINT;
 		/// Number of bytes to read or write.
-		datalength_u32 : UDINT;
+		dataLength_u32 : UDINT;
 		/// SDO request timeout.
 		timeout_u32 : UDINT;
 		/// SDO abort code. On completion of a remote request, this field is updated
