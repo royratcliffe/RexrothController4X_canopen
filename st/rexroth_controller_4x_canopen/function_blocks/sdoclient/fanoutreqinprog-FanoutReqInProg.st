@@ -1,7 +1,7 @@
 (* --- Interface --- *)
 METHOD PROTECTED FanOutReqInProg
 VAR_INPUT
-	reqInProg_l : BOOL;
+	inProg_l : BOOL;
 	flags_u8 : USINT;
 END_VAR
 VAR
@@ -14,7 +14,7 @@ END_VAR
 (* --- Implementation --- *)
 WHILE RC4X.callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO
 	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR (flagsHas = flags_u8)) THEN
-		IF itf.ReqInProg(flags_u8, reqInProg_l) THEN
+		IF itf.ReqInProg(flags_u8, inProg_l) THEN
 			EXIT;
 		END_IF
 	END_IF
