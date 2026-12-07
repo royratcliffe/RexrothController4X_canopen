@@ -37,7 +37,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD ReqInProg : BOOL\nVAR_INPUT\n\tsdoReq_e : SdoReq_t;\n\treqInProg_l : BOOL;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)METHOD ReqInProg : BOOL\nVAR_INPUT\n\tsdoReq_e : SdoReq_t;\n\tinProg_l : BOOL;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)5a21f99a-11a6-4d8f-9f5d-17cd1954a72f_Decl_LineIds"
                 }
               }
