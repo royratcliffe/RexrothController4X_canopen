@@ -29,10 +29,10 @@
           "Properties": {
             "@Type": "Hashtable:IDictionary",
             "@Value": {
-              "Author": "(string)CODESYS Development GmbH",
-              "Company": "(string)CODESYS",
-              "DefaultNamespace": "(string)TMP",
-              "Description": "(string)Library project template with all possible element types, docu and a sample project structure",
+              "Author": "(string)Roy Ratcliffe",
+              "Company": "(string)Roy Ratcliffe",
+              "DefaultNamespace": "(string)RC4X_canopen",
+              "Description": "(string)A battle-tested CANopen SDO command centre that schedules, processes and tracks remote or local object-dictionary reads and writes with reliable resource management and CiA-301 abort reporting",
               "DocFormat": "(string)reStructuredText",
               "IsEndUserLibrary": "(bool)False",
               "LanguageModelAttribute": "(string)qualified-access-only",
@@ -720,14 +720,14 @@
                 "@Type": "[Guid]",
                 "@Value": []
               },
-              "Placeholder": "(string)PlaceholderTemplate",
+              "Placeholder": "(string)RC4Xcanopen",
               "Project": "(string)",
               "Released": "(bool)False",
-              "Title": "(string)CODESYS Common Library Template",
+              "Title": "(string)Rexroth Controller 4x CANopen",
               "Version": {
                 "@Type": "78562ae7",
                 "@Value": {
-                  "Version": "(string)3.5.17.0"
+                  "Version": "(string)0.1.0.0"
                 }
               }
             }
