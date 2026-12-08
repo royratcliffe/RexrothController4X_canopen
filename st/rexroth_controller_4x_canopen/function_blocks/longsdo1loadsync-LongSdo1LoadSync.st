@@ -1,5 +1,5 @@
 (* --- Interface --- *)
-FUNCTION_BLOCK LongSdo1LoadBank IMPLEMENTS I_SdoReq
+FUNCTION_BLOCK LongSdo1LoadSync IMPLEMENTS I_SdoReq
 VAR_INPUT
 	EN : BOOL := TRUE;
 END_VAR

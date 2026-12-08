@@ -6,7 +6,7 @@
         "@Value": {
           "Guid": "(Guid)c4f69706-bedd-43fb-a9af-31076fd7ec90",
           "ParentGuid": "(Guid)00000000-0000-0000-0000-000000000000",
-          "Name": "(string)LongSdo1LoadBank",
+          "Name": "(string)LongSdo1LoadSync",
           "Properties": {
             "@Type": "2c41fa04:IDictionary",
             "@Value": [
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION_BLOCK LongSdo1LoadBank IMPLEMENTS I_SdoReq\nVAR_INPUT\n\tEN : BOOL := TRUE;\nEND_VAR\nVAR_IN_OUT\n\t(* The 32-bit bank whose energised state is written through SDO. *)\n\tloadBank_fb : RC4X.CANNY.LongLoadBank;\n\t(* SDO client used to schedule bank state changes. *)\n\tsdoClient_fb : SdoClient;\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\tloadBankMask_u32 : DWORD;\n\t(* Each array element drives one byte of the 32-bit bank to the CANopen network. *)\n\tsdoReqs_ae : ARRAY[0..3] OF SdoReq_t;\nEND_VAR\nVAR_TEMP\n\t(* Mask of the bank channels that are currently energising. *)\n\tenergising_u32 : DWORD;\n\t(* Byte offset within the 32-bit bank. *)\n\tshift_s32 : DINT;\n\tcount_s32 : DINT := 0;\n\tsdoReq_ps : POINTER TO SdoReq_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)FUNCTION_BLOCK LongSdo1LoadSync IMPLEMENTS I_SdoReq\nVAR_INPUT\n\tEN : BOOL := TRUE;\nEND_VAR\nVAR_IN_OUT\n\t(* The 32-bit bank whose energised state is written through SDO. *)\n\tloadBank_fb : RC4X.CANNY.LongLoadBank;\n\t(* SDO client used to schedule bank state changes. *)\n\tsdoClient_fb : SdoClient;\nEND_VAR\nVAR_OUTPUT\nEND_VAR\nVAR\n\tloadBankMask_u32 : DWORD;\n\t(* Each array element drives one byte of the 32-bit bank to the CANopen network. *)\n\tsdoReqs_ae : ARRAY[0..3] OF SdoReq_t;\nEND_VAR\nVAR_TEMP\n\t(* Mask of the bank channels that are currently energising. *)\n\tenergising_u32 : DWORD;\n\t(* Byte offset within the 32-bit bank. *)\n\tshift_s32 : DINT;\n\tcount_s32 : DINT := 0;\n\tsdoReq_ps : POINTER TO SdoReq_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)c4f69706-bedd-43fb-a9af-31076fd7ec90_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)1317",
+          "UniqueIdGenerator": "(string)1342",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"
