@@ -1,0 +1,71 @@
+{
+  "payload": {
+    "meta": {
+      "Graph": {
+        "@Type": "81297157",
+        "@Value": {
+          "Guid": "(Guid)6ccb5d8b-b370-4934-b57a-c2bf1397191d",
+          "ParentGuid": "(Guid)c4f69706-bedd-43fb-a9af-31076fd7ec90",
+          "Name": "(string)CfgSdo",
+          "Properties": {
+            "@Type": "2c41fa04:IDictionary",
+            "@Value": {}
+          },
+          "TypeGuid": "(Guid)f8a58466-d7f6-439f-bbb8-d4600e41d099",
+          "EmbeddedTypeGuids": {
+            "@Type": "[Guid]",
+            "@Value": [
+              "(Guid)a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+              "(Guid)3b83b776-fb25-43b8-99f2-3c507c9143fc"
+            ]
+          }
+        }
+      },
+      "TypeInfos": {
+        "2c41fa04": "{2c41fa04-1834-41c1-816e-303c7aa2c05b}",
+        "81297157": "{81297157-7ec9-45ce-845e-84cab2b88ade}",
+        "Guid": "System.Guid",
+        "string": "System.String"
+      }
+    },
+    "object": {
+      "Graph": {
+        "@Type": "f8a58466",
+        "@Value": {
+          "Implementation": {
+            "@Type": "3b83b776",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)CfgSdo := FALSE;\n\n(* A bank byte position must be within the four-byte 32-bit bank. *)\nIF 0 > shift_s32 OR shift_s32 > 3 THEN\n\tRETURN;\nEND_IF\n\n(* Validate the channel number. It must be between 1 and 4.\n   Do this *before* lazy reservation of the SDO request. *)\nIF 1 > channel_u8 OR channel_u8 > 4 THEN\n\tRETURN;\nEND_IF\n\nsdoReq_e := sdoReqs_ae[shift_s32];\n\n(* Lazy reservation of the SDO request. Only reserve if it hasn't been\n   allocated yet. *)\nIF sdoReq_e = SdoReq_te.NIL_E THEN\n\tsdoReq_e := reserveSdoReq();\n\n\tIF sdoReq_e = SdoReq_te.NIL_E THEN\n\t\tRETURN;\n\tEND_IF\n\n\tsdoReqs_ae[shift_s32] := sdoReq_e;\nEND_IF\n\nsdoReq_ps := adrOfSdoReq(sdoReq_e);\n\n(* A reserved request must have a valid request structure. *)\nIF sdoReq_ps = 0 THEN\n\tRETURN;\nEND_IF\n\n(* Map the public 1-to-4 channel number onto the CAN channel enum. *)\nCASE channel_u8 OF\n1: sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_1_D;\n2: sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_2_D;\n3: sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_3_D;\n4: sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_4_D;\nELSE\n\tRETURN;\nEND_CASE\n\n(* Configure a one-byte SDO write for this bank position. *)\nsdoReq_ps^.nodeId_u8      := nodeId_u8;\nsdoReq_ps^.index_u16      := index_u16;\nsdoReq_ps^.subIndex_u8    := subIndex_u8;\nsdoReq_ps^.dataLength_u32 := 1;\nCfgSdo                    := TRUE;\n",
+                  "LineInfoPersistence": "(string)6ccb5d8b-b370-4934-b57a-c2bf1397191d_Impl_LineIds"
+                }
+              }
+            }
+          },
+          "Interface": {
+            "@Type": "a9ed5b7e",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)METHOD CfgSdo : BOOL\nVAR_INPUT\n\t(* Byte offset in the 32-bit bank, from 0 to 3. *)\n\tshift_s32 : DINT;\n\t(* CANopen channel number, from 1 to 4. *)\n\tchannel_u8 : USINT;\n\t(* CANopen node identifier. *)\n\tnodeId_u8 : USINT;\n\t(* Object dictionary index. *)\n\tindex_u16 : UINT;\n\t(* Object dictionary sub-index. *)\n\tsubIndex_u8 : USINT;\nEND_VAR\nVAR\n\tsdoReq_e  : SdoReq_t;\n\tsdoReq_ps : POINTER TO SdoReq_ts;\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)6ccb5d8b-b370-4934-b57a-c2bf1397191d_Decl_LineIds"
+                }
+              }
+            }
+          }
+        }
+      },
+      "TypeInfos": {
+        "3b83b776": "{3b83b776-fb25-43b8-99f2-3c507c9143fc}",
+        "a9ed5b7e": "{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}",
+        "f3878285": "{f3878285-8e4f-490b-bb1b-9acbb7eb04db}",
+        "f8a58466": "{f8a58466-d7f6-439f-bbb8-d4600e41d099}",
+        "string": "System.String"
+      }
+    }
+  },
+  "FormatVersion": "1.0"
+}

@@ -37,13 +37,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)PROPERTY ReqInProg : SdoReq_t",
+                  "TextBlobForSerialisation": "(string)PROPERTY ReqInProg : SdoReq_t\n",
                   "LineInfoPersistence": "(string)bfbabbb5-d5c9-4289-a195-ea90d19b511e_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)1"
+          "UniqueIdGenerator": "(string)2"
         }
       },
       "TypeInfos": {

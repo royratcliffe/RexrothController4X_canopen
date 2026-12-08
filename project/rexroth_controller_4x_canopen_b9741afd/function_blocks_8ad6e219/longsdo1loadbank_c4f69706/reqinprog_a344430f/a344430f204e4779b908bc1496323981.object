@@ -1,0 +1,71 @@
+{
+  "payload": {
+    "meta": {
+      "Graph": {
+        "@Type": "81297157",
+        "@Value": {
+          "Guid": "(Guid)a344430f-204e-4779-b908-bc1496323981",
+          "ParentGuid": "(Guid)c4f69706-bedd-43fb-a9af-31076fd7ec90",
+          "Name": "(string)ReqInProg",
+          "Properties": {
+            "@Type": "2c41fa04:IDictionary",
+            "@Value": {}
+          },
+          "TypeGuid": "(Guid)f8a58466-d7f6-439f-bbb8-d4600e41d099",
+          "EmbeddedTypeGuids": {
+            "@Type": "[Guid]",
+            "@Value": [
+              "(Guid)a9ed5b7e-75c5-4651-af16-d2c27e98cb94",
+              "(Guid)3b83b776-fb25-43b8-99f2-3c507c9143fc"
+            ]
+          }
+        }
+      },
+      "TypeInfos": {
+        "2c41fa04": "{2c41fa04-1834-41c1-816e-303c7aa2c05b}",
+        "81297157": "{81297157-7ec9-45ce-845e-84cab2b88ade}",
+        "Guid": "System.Guid",
+        "string": "System.String"
+      }
+    },
+    "object": {
+      "Graph": {
+        "@Type": "f8a58466",
+        "@Value": {
+          "Implementation": {
+            "@Type": "3b83b776",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)IF inProg_l THEN\n\tRETURN;\nEND_IF\n\n(* Match the completed or active SDO request to its bank byte position. *)\nFOR shift_s32 := 0 TO 3 DO\n\tIF sdoReqs_ae[shift_s32] = sdoReq_e THEN\n\t\t(* Ack the bank request for this byte position. *)\n\t\tloadBankMask_u32 := loadBankMask_u32 OR SHL(DWORD#16#FF, 8 * shift_s32);\n\t\tReqInProg        := TRUE;\n\t\tEXIT;\n\tEND_IF\nEND_FOR\n",
+                  "LineInfoPersistence": "(string)a344430f-204e-4779-b908-bc1496323981_Impl_LineIds"
+                }
+              }
+            }
+          },
+          "Interface": {
+            "@Type": "a9ed5b7e",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)METHOD ReqInProg : BOOL\nVAR_INPUT\n\tsdoReq_e : SdoReq_t;\n\tinProg_l : BOOL;\nEND_VAR\nVAR\n\tshift_s32 : DINT;\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)a344430f-204e-4779-b908-bc1496323981_Decl_LineIds"
+                }
+              }
+            }
+          }
+        }
+      },
+      "TypeInfos": {
+        "3b83b776": "{3b83b776-fb25-43b8-99f2-3c507c9143fc}",
+        "a9ed5b7e": "{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}",
+        "f3878285": "{f3878285-8e4f-490b-bb1b-9acbb7eb04db}",
+        "f8a58466": "{f8a58466-d7f6-439f-bbb8-d4600e41d099}",
+        "string": "System.String"
+      }
+    }
+  },
+  "FormatVersion": "1.0"
+}

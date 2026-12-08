@@ -10,10 +10,10 @@ VAR
 	head : SdoReq_t;
 END_VAR
 VAR_TEMP
-	sdoReq_e    : SdoReq_t := head;
-	sdoReq_ps   : POINTER TO SdoReq_ts;
-	fanOut_l    : BOOL;
-	inProg_l : BOOL;
+	sdoReq_e  : SdoReq_t := head;
+	sdoReq_ps : POINTER TO SdoReq_ts;
+	fanOut_l  : BOOL;
+	inProg_l  : BOOL;
 END_VAR
 
 (* --- Implementation --- *)
@@ -35,10 +35,10 @@ END_IF
    "enable" as TRUE. It becomes FALSE *after* the request is no longer
    in-progress. *)
 CASE sdoReq_ps^.fun_e OF
-SdoFun_te.write: fanOut_l      := writeSdoReqAtAdr(sdoReq_ps);
-SdoFun_te.read: fanOut_l       := readSdoReqAtAdr(sdoReq_ps);
-SdoFun_te.writeLocal: fanOut_l := writeSdoReqAtAdr(sdoReq_ps);
-SdoFun_te.readLocal: fanOut_l  := readSdoReqAtAdr(sdoReq_ps);
+SdoFun_te.write_E: fanOut_l      := writeSdoReqAtAdr(sdoReq_ps);
+SdoFun_te.read_E: fanOut_l       := readSdoReqAtAdr(sdoReq_ps);
+SdoFun_te.writeLocal_E: fanOut_l := writeSdoReqAtAdr(sdoReq_ps);
+SdoFun_te.readLocal_E: fanOut_l  := readSdoReqAtAdr(sdoReq_ps);
 END_CASE
 
 inProg_l := sdoReq_ps^.status_e = bds_canopen_sdoClientReqStatus_te.BDS_CANOPEN_SDO_REQ_IN_PROG_E;

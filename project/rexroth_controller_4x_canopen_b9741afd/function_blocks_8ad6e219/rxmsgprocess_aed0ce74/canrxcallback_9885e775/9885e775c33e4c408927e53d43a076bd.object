@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD CanRxCallback\nVAR_INPUT\n\t(* BDS CAN channel that received the frame.*)\n\tchnl_e\t: RC4X.bds_can_Chnl_te;\n\t(* Frame format value supplied by BDS.*)\n\tformat_u8\t: USINT;\n\t(* CAN identifier supplied by BDS.*)\n\tid_u32\t: UDINT;\n\t(* Number of data bytes in the frame.*)\n\tnumBytes_u8\t: USINT;\n\t(* Pointer to the frame data bytes.*)\n\tdata_pau8\t: POINTER TO USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)METHOD CanRxCallback\nVAR_INPUT\n\t(* BDS CAN channel that received the frame.*)\n\tchnl_e : RC4X.bds_can_Chnl_te;\n\t(* Frame format value supplied by BDS.*)\n\tformat_u8 : USINT;\n\t(* CAN identifier supplied by BDS.*)\n\tid_u32 : UDINT;\n\t(* Number of data bytes in the frame.*)\n\tnumBytes_u8 : USINT;\n\t(* Pointer to the frame data bytes.*)\n\tdata_pau8 : POINTER TO USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)9885e775-c33e-4c40-8927-e53d43a076bd_Decl_LineIds"
                 }
               }

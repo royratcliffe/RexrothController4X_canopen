@@ -2,15 +2,15 @@
 METHOD CanRxCallback
 VAR_INPUT
 	(* BDS CAN channel that received the frame.*)
-	chnl_e	: RC4X.bds_can_Chnl_te;
+	chnl_e : RC4X.bds_can_Chnl_te;
 	(* Frame format value supplied by BDS.*)
-	format_u8	: USINT;
+	format_u8 : USINT;
 	(* CAN identifier supplied by BDS.*)
-	id_u32	: UDINT;
+	id_u32 : UDINT;
 	(* Number of data bytes in the frame.*)
-	numBytes_u8	: USINT;
+	numBytes_u8 : USINT;
 	(* Pointer to the frame data bytes.*)
-	data_pau8	: POINTER TO USINT;
+	data_pau8 : POINTER TO USINT;
 END_VAR
 
 (* --- Implementation --- *)

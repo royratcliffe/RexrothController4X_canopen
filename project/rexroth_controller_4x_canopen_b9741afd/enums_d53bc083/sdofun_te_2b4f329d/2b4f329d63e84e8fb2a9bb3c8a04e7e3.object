@@ -57,13 +57,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string){attribute 'qualified_only'}\n{attribute 'strict'}\nTYPE SdoFun_te : (\n\t\twrite,\n\t\tread,\n\t\twriteLocal,\n\t\treadLocal\n\t);\nEND_TYPE\n",
+                  "TextBlobForSerialisation": "(string){attribute 'qualified_only'}\n{attribute 'strict'}\nTYPE SdoFun_te : (\n\t\twrite_E,\n\t\tread_E,\n\t\twriteLocal_E,\n\t\treadLocal_E\n\t);\nEND_TYPE\n",
                   "LineInfoPersistence": "(string)2b4f329d-63e8-4e8f-b2a9-bb3c8a04e7e3_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)17"
+          "UniqueIdGenerator": "(string)26"
         }
       },
       "TypeInfos": {

@@ -10,7 +10,7 @@ IF sdoReq_ps = 0 THEN
 	RETURN;
 END_IF
 
-sdoReq_ps^.status_e := bds_canopen_sdoRead(sdoReq_ps^.chnl_e,
+sdoReq_ps^.status_e := bds_canopen_sdoWrite(sdoReq_ps^.chnl_e,
 	                                       sdoReq_ps^.nodeId_u8,
 	                                       sdoReq_ps^.index_u16,
 	                                       sdoReq_ps^.subIndex_u8,
