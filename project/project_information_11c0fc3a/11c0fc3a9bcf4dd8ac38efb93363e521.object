@@ -723,6 +723,7 @@
               "Placeholder": "(string)RC4Xcanopen",
               "Project": "(string)",
               "Released": "(bool)False",
+              "SIL2": "(bool)True",
               "Title": "(string)Rexroth Controller 4x CANopen",
               "Version": {
                 "@Type": "78562ae7",
