@@ -12,6 +12,7 @@
 /// ELSE
 ///     (* Report the registration error; do not initialise CANopen. *)
 /// END_IF
+{attribute 'analysis' := '-140'}
 FUNCTION trampolineSendCan
 VAR_INPUT
 	/// CANopen channel requesting transmission.
