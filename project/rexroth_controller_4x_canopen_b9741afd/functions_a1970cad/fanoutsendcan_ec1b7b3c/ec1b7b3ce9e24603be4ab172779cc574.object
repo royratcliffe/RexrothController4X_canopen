@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION fanOutSendCan\nVAR_INPUT\n\tchnl_e      : bds_canopen_Chnl_te;\n\tid_u32      : UDINT;\n\tnumBytes_u8 : USINT;\n\tdata_pau8   : POINTER TO USINT;\nEND_VAR\nVAR\n\topaque   : USINT := 0;\n\titfHas   : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf      : I_SendCan;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Dispatches a CANopen send request to matching I_SendCan handlers.\n/// Zero flags match all channels; otherwise bit chnl_e selects the channel.\n/// Dispatch stops when a handler returns TRUE.\nFUNCTION fanOutSendCan\nVAR_INPUT\n\t/// CANopen channel requesting transmission.\n\tchnl_e      : bds_canopen_Chnl_te;\n\t/// CAN identifier.\n\tid_u32      : UDINT;\n\t/// Number of data bytes.\n\tnumBytes_u8 : USINT;\n\t/// Pointer to the frame data.\n\tdata_pau8   : POINTER TO USINT;\nEND_VAR\nVAR\n\topaque   : USINT := 0;\n\titfHas   : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf      : I_SendCan;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)ec1b7b3c-e9e2-4603-be4a-b172779cc574_Decl_LineIds"
                 }
               }

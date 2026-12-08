@@ -74,7 +74,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION trampolineSendCan\nVAR_INPUT\n\tchnl_e      : bds_canopen_Chnl_te;\n\tid_u32      : UDINT;\n\tnumBytes_u8 : USINT;\n\tdata_pau8   : POINTER TO USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Common CANopen send callback for all channels, forwarding to fan-out.\n/// Register with bds_canopen_regSendCanCbk before bds_canopen_initComm.\n/// The registration API is restricted to trusted partitions.\nFUNCTION trampolineSendCan\nVAR_INPUT\n\t/// CANopen channel requesting transmission.\n\tchnl_e      : bds_canopen_Chnl_te;\n\t/// CAN identifier.\n\tid_u32      : UDINT;\n\t/// Number of data bytes.\n\tnumBytes_u8 : USINT;\n\t/// Pointer to the frame data.\n\tdata_pau8   : POINTER TO USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)23023b1b-0193-4c5c-b4ea-9e069ecf12ae_Decl_LineIds"
                 }
               }
