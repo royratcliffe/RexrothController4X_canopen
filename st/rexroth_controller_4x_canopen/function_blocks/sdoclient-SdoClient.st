@@ -47,7 +47,16 @@ inProg_l := sdoReq_ps^.status_e = bds_canopen_sdoClientReqStatus_te.BDS_CANOPEN_
    ENO means that the current SDO request is still in progress. Disable
    the request if it is no longer in progress. Let the next cycle see
    the completed request as disabled, and only then move on to the next
-   request in the queue. *)
+   request in the queue.
+
+   +----------+-----------+-----------------------------------------+
+   | inProg_l | enable_l  | Action                                  |
+   +----------+-----------+-----------------------------------------+
+   | TRUE     | TRUE      | Set ENO; keep the request enabled.      |
+   | FALSE    | TRUE      | Disable the request for the next cycle. |
+   | TRUE     | FALSE     | Remove the request from the queue.      |
+   | FALSE    | FALSE     | Remove the request from the queue.      |
+   +----------+-----------+-----------------------------------------+ *)
 IF sdoReq_ps^.enable_l THEN
 	IF inProg_l THEN
 		ENO := TRUE;
