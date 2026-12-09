@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Common CANopen send callback for all channels, forwarding to fan-out.\n/// Register with bds_canopen_regSendCanCbk before bds_canopen_initComm.\n/// The registration API is restricted to trusted partitions.\n///\n/// Example, during initialisation, after registering an I_SendCan handler\n/// with RC4X.registerCallback (result_u16 is a UINT):\n///\n/// result_u16 := bds_canopen_regSendCanCbk(ADR(trampolineSendCan));\n/// IF result_u16 = BDS_CANOPEN_NO_ERRORS_DU16 THEN\n///     (* Initialise CANopen with bds_canopen_initComm. *)\n/// ELSE\n///     (* Report the registration error; do not initialise CANopen. *)\n/// END_IF\n{attribute 'analysis' := '-140'}\nFUNCTION trampolineSendCan\nVAR_INPUT\n\t/// CANopen channel requesting transmission.\n\tchnl_e      : bds_canopen_Chnl_te;\n\t/// CAN identifier.\n\tid_u32      : UDINT;\n\t/// Number of data bytes.\n\tnumBytes_u8 : USINT;\n\t/// Pointer to the frame data.\n\tdata_pau8   : POINTER TO USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Common CANopen send callback for all channels, forwarding to fan-out.\n/// Register with bds_canopen_regSendCanCbk before bds_canopen_initComm.\n/// The registration API is restricted to trusted partitions.\n///\n/// Example, during initialisation, after registering an I_SendCan handler\n/// with RC4X.registerCallback (result_u16 is a UINT):\n///\n/// result_u16 := bds_canopen_regSendCanCbk(ADR(trampolineSendCan));\n/// IF result_u16 = BDS_CANOPEN_NO_ERRORS_DU16 THEN\n///     (* Initialise CANopen with bds_canopen_initComm. *)\n/// ELSE\n///     (* Report the registration error; do not initialise CANopen. *)\n/// END_IF\n{attribute 'analysis' := '-140'}\nFUNCTION trampolineSendCan\nVAR_INPUT\n\t/// CANopen channel requesting transmission.\n\tchnl_e : bds_canopen_Chnl_te;\n\t/// CAN identifier.\n\tid_u32 : UDINT;\n\t/// Number of data bytes.\n\tnumBytes_u8 : USINT;\n\t/// Pointer to the frame data.\n\tdata_pau8 : POINTER TO USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)23023b1b-0193-4c5c-b4ea-9e069ecf12ae_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)353",
+          "UniqueIdGenerator": "(string)379",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

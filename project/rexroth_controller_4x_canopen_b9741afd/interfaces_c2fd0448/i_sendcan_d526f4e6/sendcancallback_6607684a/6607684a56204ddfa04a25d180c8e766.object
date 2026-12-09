@@ -37,7 +37,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Sends a CANopen frame on the indicated channel.\n/// Return TRUE to stop fan-out to further handlers, or FALSE to continue.\nMETHOD SendCanCallback : BOOL\nVAR_INPUT\n\t/// CANopen channel requesting transmission.\n\tchnl_e      : bds_canopen_Chnl_te;\n\t/// CAN identifier.\n\tid_u32      : UDINT;\n\t/// Number of data bytes.\n\tnumBytes_u8 : USINT;\n\t/// Pointer to the frame data.\n\tdata_pau8   : POINTER TO USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Sends a CANopen frame on the indicated channel.\n/// Return TRUE to stop fan-out to further handlers, or FALSE to continue.\nMETHOD SendCanCallback : BOOL\nVAR_INPUT\n\t/// CANopen channel requesting transmission.\n\tchnl_e : bds_canopen_Chnl_te;\n\t/// CAN identifier.\n\tid_u32 : UDINT;\n\t/// Number of data bytes.\n\tnumBytes_u8 : USINT;\n\t/// Pointer to the frame data.\n\tdata_pau8 : POINTER TO USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)6607684a-5620-4ddf-a04a-25d180c8e766_Decl_LineIds"
                 }
               }

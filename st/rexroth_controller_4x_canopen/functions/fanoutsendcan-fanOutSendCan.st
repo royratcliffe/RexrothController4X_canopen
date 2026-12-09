@@ -5,13 +5,13 @@
 FUNCTION fanOutSendCan
 VAR_INPUT
 	/// CANopen channel requesting transmission.
-	chnl_e      : bds_canopen_Chnl_te;
+	chnl_e : bds_canopen_Chnl_te;
 	/// CAN identifier.
-	id_u32      : UDINT;
+	id_u32 : UDINT;
 	/// Number of data bytes.
 	numBytes_u8 : USINT;
 	/// Pointer to the frame data.
-	data_pau8   : POINTER TO USINT;
+	data_pau8 : POINTER TO USINT;
 END_VAR
 VAR
 	opaque   : USINT := 0;
