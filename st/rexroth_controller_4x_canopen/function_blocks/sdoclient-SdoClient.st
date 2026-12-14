@@ -14,19 +14,19 @@ VAR_OUTPUT
 END_VAR
 VAR
 	/// First request in the SDO scheduling queue.
-	head    : SdoReq_t;
+	head : SdoReq_t;
 	/// Number of execution cycles elapsed for the current queue head.
 	cyc_u16 : UINT := 0;
 END_VAR
 VAR_TEMP
 	/// Local copy of the request identifier used for queue lookup.
-	sdoReq_e  : SdoReq_t := head;
+	sdoReq_e : SdoReq_t := head;
 	/// Pointer to the data for the current SDO request.
 	sdoReq_ps : POINTER TO SdoReq_ts;
 	/// TRUE when the operation requires fan-out notification.
-	fanOut_l  : BOOL;
+	fanOut_l : BOOL;
 	/// TRUE when the current SDO operation is in progress.
-	inProg_l  : BOOL;
+	inProg_l : BOOL;
 END_VAR
 
 (* --- Implementation --- *)
