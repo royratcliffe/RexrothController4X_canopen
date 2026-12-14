@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)sdoReq_ps := adrOfSdoReq(sdoReq_e);\n\nIF sdoReq_ps = 0 THEN\n\tisSdoReqEnabled := FALSE;\nELSE\n\tisSdoReqEnabled := sdoReq_ps^.enable_l;\nEND_IF\n",
+                  "TextBlobForSerialisation": "(string)(* Resolve the request handle; NIL_E produces a null pointer. *)\nsdoReq_ps := adrOfSdoReq(sdoReq_e);\n\nIF sdoReq_ps = 0 THEN\n\t(* A nil request handle cannot refer to an enabled request. *)\n\tisSdoReqEnabled := FALSE;\nELSE\n\t(* Report the request's enable flag. *)\n\tisSdoReqEnabled := sdoReq_ps^.enable_l;\nEND_IF\n",
                   "LineInfoPersistence": "(string)4209d027-f9df-48fa-9f20-db366cb28ade_Impl_LineIds"
                 }
               }
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)FUNCTION isSdoReqEnabled : BOOL\nVAR_INPUT\n\tsdoReq_e : SdoReq_t;\nEND_VAR\nVAR\n\tsdoReq_ps : POINTER TO SdoReq_ts;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)FUNCTION isSdoReqEnabled : BOOL\nVAR_INPUT\n\t(* Handle of the SDO request to check. *)\n\tsdoReq_e : SdoReq_t;\nEND_VAR\nVAR\n\tsdoReq_ps : POINTER TO SdoReq_ts;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)4209d027-f9df-48fa-9f20-db366cb28ade_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)23",
+          "UniqueIdGenerator": "(string)27",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

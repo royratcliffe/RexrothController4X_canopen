@@ -37,8 +37,6 @@ END_IF
 CASE sdoReq_ps^.fun_e OF
 SdoFun_te.write_E: fanOut_l      := writeSdoReqAtAdr(sdoReq_ps);
 SdoFun_te.read_E: fanOut_l       := readSdoReqAtAdr(sdoReq_ps);
-SdoFun_te.writeLocal_E: fanOut_l := writeSdoReqAtAdr(sdoReq_ps);
-SdoFun_te.readLocal_E: fanOut_l  := readSdoReqAtAdr(sdoReq_ps);
 END_CASE
 
 inProg_l := sdoReq_ps^.status_e = bds_canopen_sdoClientReqStatus_te.BDS_CANOPEN_SDO_REQ_IN_PROG_E;
