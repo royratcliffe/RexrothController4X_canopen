@@ -54,6 +54,7 @@ SdoFun_te.read_E:
 	fanOut_l := readSdoReqAtAdr(sdoReq_ps);
 END_CASE
 
+(* Count execution cycles for the current queue head, saturating at UINT maximum value. *)
 IF cyc_u16 < 16#FFFF THEN
 	cyc_u16 := cyc_u16 + 1;
 END_IF
