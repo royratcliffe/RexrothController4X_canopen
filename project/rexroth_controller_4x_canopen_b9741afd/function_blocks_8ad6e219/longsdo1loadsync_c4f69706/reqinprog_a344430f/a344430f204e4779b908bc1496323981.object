@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)(* Do not acknowledge the bank byte until the SDO request has finished. *)\nIF inProg_l THEN\n\tRETURN;\nEND_IF\n\n(* Find the bank byte position associated with this completed request. *)\nFOR shift_s32 := 0 TO 3 DO\n\tIF sdoReqs_ae[shift_s32] = sdoReq_e THEN\n\t\t(* Acknowledge the corresponding byte in the load-bank mask. *)\n\t\tloadBankMask_u32 := loadBankMask_u32 OR SHL(DWORD#16#FF, 8 * shift_s32);\n\t\tReqInProg        := TRUE;\n\t\tEXIT;\n\tEND_IF\nEND_FOR\n",
+                  "TextBlobForSerialisation": "(string)(* Commit the request only when in progress and only on the initial cycle.\n   This is the point at which the load bank has committed to the load configuration. *)\nIF NOT inProg_l THEN\n\tRETURN;\nEND_IF\n\n(* Only cycle 1 commits. *)\nIF cyc_u16 <> 1 THEN\n\tRETURN;\nEND_IF\n\n(* Find the bank byte position associated with this completed request. *)\nFOR shift_s32 := 0 TO 3 DO\n\tIF sdoReqs_ae[shift_s32] = sdoReq_e THEN\n\t\t(* Acknowledge the corresponding byte in the load-bank mask. *)\n\t\tloadBankMask_u32 := loadBankMask_u32 OR SHL(DWORD#16#FF, 8 * shift_s32);\n\t\tReqInProg        := TRUE;\n\t\tEXIT;\n\tEND_IF\nEND_FOR\n",
                   "LineInfoPersistence": "(string)a344430f-204e-4779-b908-bc1496323981_Impl_LineIds"
                 }
               }
@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD ReqInProg : BOOL\nVAR_INPUT\n\t(* SDO request reported by the SDO client. *)\n\tsdoReq_e : SdoReq_t;\n\t(* Whether the SDO request is still in progress. *)\n\tinProg_l : BOOL;\nEND_VAR\nVAR\n\tshift_s32 : DINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)METHOD ReqInProg : BOOL\nVAR_INPUT\n\t/// SDO request reported by the SDO client.\n\tsdoReq_e : SdoReq_t;\n\t/// Whether the SDO request is still in progress.\n\tinProg_l : BOOL;\n\t/// In-progress cycle counter.\n\tcyc_u16 : UINT;\nEND_VAR\nVAR\n\tshift_s32 : DINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)a344430f-204e-4779-b908-bc1496323981_Decl_LineIds"
                 }
               }

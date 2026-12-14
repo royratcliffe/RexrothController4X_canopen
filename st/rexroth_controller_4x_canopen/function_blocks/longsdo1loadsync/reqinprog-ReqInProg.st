@@ -1,18 +1,26 @@
 (* --- Interface --- *)
 METHOD ReqInProg : BOOL
 VAR_INPUT
-	(* SDO request reported by the SDO client. *)
+	/// SDO request reported by the SDO client.
 	sdoReq_e : SdoReq_t;
-	(* Whether the SDO request is still in progress. *)
+	/// Whether the SDO request is still in progress.
 	inProg_l : BOOL;
+	/// In-progress cycle counter.
+	cyc_u16 : UINT;
 END_VAR
 VAR
 	shift_s32 : DINT;
 END_VAR
 
 (* --- Implementation --- *)
-(* Do not acknowledge the bank byte until the SDO request has finished. *)
-IF inProg_l THEN
+(* Commit the request only when in progress and only on the initial cycle.
+   This is the point at which the load bank has committed to the load configuration. *)
+IF NOT inProg_l THEN
+	RETURN;
+END_IF
+
+(* Only cycle 1 commits. *)
+IF cyc_u16 <> 1 THEN
 	RETURN;
 END_IF
 

@@ -82,10 +82,10 @@ IF sdoReq_ps^.enable_l THEN
 		sdoReq_ps^.enable_l := FALSE;
 	END_IF
 ELSE
-	head := SdoReq.g_heap.cdr(head);
+	head    := SdoReq.g_heap.cdr(head);
 	cyc_u16 := 0;
 END_IF
 
 IF fanOut_l THEN
-	FanOutReqInProg(inProg_l := inProg_l, sdoReq_e);
+	FanOutReqInProg(inProg_l, Cyc, sdoReq_e);
 END_IF
