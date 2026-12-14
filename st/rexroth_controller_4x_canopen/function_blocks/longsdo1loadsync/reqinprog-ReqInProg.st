@@ -1,7 +1,9 @@
 (* --- Interface --- *)
 METHOD ReqInProg : BOOL
 VAR_INPUT
+	(* SDO request reported by the SDO client. *)
 	sdoReq_e : SdoReq_t;
+	(* Whether the SDO request is still in progress. *)
 	inProg_l : BOOL;
 END_VAR
 VAR
@@ -9,14 +11,15 @@ VAR
 END_VAR
 
 (* --- Implementation --- *)
+(* Do not acknowledge the bank byte until the SDO request has finished. *)
 IF inProg_l THEN
 	RETURN;
 END_IF
 
-(* Match the completed or active SDO request to its bank byte position. *)
+(* Find the bank byte position associated with this completed request. *)
 FOR shift_s32 := 0 TO 3 DO
 	IF sdoReqs_ae[shift_s32] = sdoReq_e THEN
-		(* Ack the bank request for this byte position. *)
+		(* Acknowledge the corresponding byte in the load-bank mask. *)
 		loadBankMask_u32 := loadBankMask_u32 OR SHL(DWORD#16#FF, 8 * shift_s32);
 		ReqInProg        := TRUE;
 		EXIT;
