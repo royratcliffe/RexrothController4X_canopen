@@ -37,13 +37,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)PROPERTY Cyc : UINT",
+                  "TextBlobForSerialisation": "(string)PROPERTY Cyc : UINT\n",
                   "LineInfoPersistence": "(string)c67ad90a-7c1d-4df7-92b7-72b8131dd9d4_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)1"
+          "UniqueIdGenerator": "(string)3"
         }
       },
       "TypeInfos": {

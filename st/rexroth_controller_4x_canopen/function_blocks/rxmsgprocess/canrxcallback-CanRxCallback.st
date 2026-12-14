@@ -15,17 +15,22 @@ END_VAR
 
 (* --- Implementation --- *)
 CASE chnl_e OF
-RC4X.bds_can_Chnl_te.BDS_CAN_1_D: IF THIS^.chnl_e = bds_canopen_Chnl_te.BDS_CAN_1_D THEN
+RC4X.bds_can_Chnl_te.BDS_CAN_1_D:
+	IF THIS^.chnl_e = bds_canopen_Chnl_te.BDS_CAN_1_D THEN
 		err_u16 := bds_canopen_rxMsgProcess(bds_canopen_Chnl_te.BDS_CAN_1_D, format_u8, id_u32, numBytes_u8, data_pau8);
 	END_IF
-RC4X.bds_can_Chnl_te.BDS_CAN_2_D: IF THIS^.chnl_e = bds_canopen_Chnl_te.BDS_CAN_2_D THEN
+RC4X.bds_can_Chnl_te.BDS_CAN_2_D:
+	IF THIS^.chnl_e = bds_canopen_Chnl_te.BDS_CAN_2_D THEN
 		err_u16 := bds_canopen_rxMsgProcess(bds_canopen_Chnl_te.BDS_CAN_2_D, format_u8, id_u32, numBytes_u8, data_pau8);
 	END_IF
-RC4X.bds_can_Chnl_te.BDS_CAN_3_D: IF THIS^.chnl_e = bds_canopen_Chnl_te.BDS_CAN_3_D THEN
+RC4X.bds_can_Chnl_te.BDS_CAN_3_D:
+	IF THIS^.chnl_e = bds_canopen_Chnl_te.BDS_CAN_3_D THEN
 		err_u16 := bds_canopen_rxMsgProcess(bds_canopen_Chnl_te.BDS_CAN_3_D, format_u8, id_u32, numBytes_u8, data_pau8);
 	END_IF
-RC4X.bds_can_Chnl_te.BDS_CAN_4_D: IF THIS^.chnl_e = bds_canopen_Chnl_te.BDS_CAN_4_D THEN
+RC4X.bds_can_Chnl_te.BDS_CAN_4_D:
+	IF THIS^.chnl_e = bds_canopen_Chnl_te.BDS_CAN_4_D THEN
 		err_u16 := bds_canopen_rxMsgProcess(bds_canopen_Chnl_te.BDS_CAN_4_D, format_u8, id_u32, numBytes_u8, data_pau8);
 	END_IF
-RC4X.bds_can_Chnl_te.BDS_CAN_NBR_E: RETURN;
+RC4X.bds_can_Chnl_te.BDS_CAN_NBR_E:
+	RETURN;
 END_CASE

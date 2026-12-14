@@ -54,10 +54,14 @@ END_IF
 
 (* Map the public 1-to-4 channel number onto the CAN channel enum. *)
 CASE channel_u8 OF
-1: sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_1_D;
-2: sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_2_D;
-3: sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_3_D;
-4: sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_4_D;
+1:
+	sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_1_D;
+2:
+	sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_2_D;
+3:
+	sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_3_D;
+4:
+	sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_4_D;
 ELSE
 	RETURN;
 END_CASE
