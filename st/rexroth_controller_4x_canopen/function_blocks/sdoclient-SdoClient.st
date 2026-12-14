@@ -1,18 +1,31 @@
 (* --- Interface --- *)
+/// Processes CANopen SDO requests scheduled in a FIFO queue.
+/// Each execution services the request at the head of the queue. The request
+/// remains in place while its operation is in progress and is removed once
+/// the operation has completed.
 FUNCTION_BLOCK SdoClient
 VAR_INPUT
+	/// Enable processing of scheduled SDO requests.
 	EN : BOOL;
 END_VAR
 VAR_OUTPUT
+	/// TRUE while the current SDO request is still in progress.
 	ENO : BOOL;
 END_VAR
 VAR
-	head : SdoReq_t;
+	/// First request in the SDO scheduling queue.
+	head    : SdoReq_t;
+	/// Number of execution cycles elapsed for the current queue head.
+	cyc_u16 : UINT := 0;
 END_VAR
 VAR_TEMP
+	/// Local copy of the request identifier used for queue lookup.
 	sdoReq_e  : SdoReq_t := head;
+	/// Pointer to the data for the current SDO request.
 	sdoReq_ps : POINTER TO SdoReq_ts;
+	/// TRUE when the operation requires fan-out notification.
 	fanOut_l  : BOOL;
+	/// TRUE when the current SDO operation is in progress.
 	inProg_l  : BOOL;
 END_VAR
 
@@ -35,9 +48,15 @@ END_IF
    "enable" as TRUE. It becomes FALSE *after* the request is no longer
    in-progress. *)
 CASE sdoReq_ps^.fun_e OF
-SdoFun_te.write_E: fanOut_l      := writeSdoReqAtAdr(sdoReq_ps);
-SdoFun_te.read_E: fanOut_l       := readSdoReqAtAdr(sdoReq_ps);
+SdoFun_te.write_E:
+	fanOut_l := writeSdoReqAtAdr(sdoReq_ps);
+SdoFun_te.read_E:
+	fanOut_l := readSdoReqAtAdr(sdoReq_ps);
 END_CASE
+
+IF cyc_u16 < 16#FFFF THEN
+	cyc_u16 := cyc_u16 + 1;
+END_IF
 
 inProg_l := sdoReq_ps^.status_e = bds_canopen_sdoClientReqStatus_te.BDS_CANOPEN_SDO_REQ_IN_PROG_E;
 
@@ -63,6 +82,7 @@ IF sdoReq_ps^.enable_l THEN
 	END_IF
 ELSE
 	head := SdoReq.g_heap.cdr(head);
+	cyc_u16 := 0;
 END_IF
 
 IF fanOut_l THEN
