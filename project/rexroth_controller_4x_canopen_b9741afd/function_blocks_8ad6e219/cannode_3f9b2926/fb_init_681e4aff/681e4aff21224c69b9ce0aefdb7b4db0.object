@@ -38,7 +38,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)err_u16 := bds_canopen_setNodeId(chnl_e, nodeId_u8);\nFB_Init := BDS_CANOPEN_NO_ERRORS_DU16 = err_u16;\n",
+                  "TextBlobForSerialisation": "(string)THIS^.chnl_e    := chnl_e;\nTHIS^.nodeId_u8 := nodeId_u8;\nsetNodeErr_u16  := bds_canopen_setNodeId(chnl_e, nodeId_u8);\nFB_Init         := BDS_CANOPEN_NO_ERRORS_DU16 = setNodeErr_u16;\n",
                   "LineInfoPersistence": "(string)681e4aff-2122-4c69-b9ce-0aefdb7b4db0_Impl_LineIds"
                 }
               }
@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD FB_Init : BOOL\nVAR_INPUT\n\tbInitRetains : BOOL;\n\tbInCopyCode  : BOOL;\n\t/// Indicates the CAN channel.\n\tchnl_e : bds_canopen_Chnl_te;\n\t/// Indicates the CANopen device's node identifier.\n\t/// Possible values: 1 to 27.\n\tnodeId_u8 : USINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Sets the CANopen node identifier for the specified CAN channel.\n/// This call is mandatory before bds_canopen_initComm. For multiple\n/// CAN channels, set the node identifier for every channel before\n/// initialising CANopen communication for the first time.\n///\n/// Without LSS (Layer Setting Service), the node identifier may be\n/// statically configured or exposed through a manufacturer-specific\n/// object for SDO configuration. When LSS is used, the LSS master\n/// assigns the node identifier.\n///\n/// The CANopen library does not store the node identifier. Application\n/// software is responsible for storing it in non-volatile memory. Pass\n/// the final identifier that the CANopen library instance shall use.\n/// An identifier assigned through LSS is reported to application\n/// software by bds_canopen_regLssIndcn. Calling this API after LSS\n/// assignment overrides the identifier assigned by LSS; use it with\n/// care. Do not use this API with the easy-to-use APIs, where node\n/// identifier configuration is handled internally and cannot be\n/// overridden.\nMETHOD FB_Init : BOOL\nVAR_INPUT\n\tbInitRetains : BOOL;\n\tbInCopyCode  : BOOL;\n\t/// Indicates the CAN channel.\n\tchnl_e : bds_canopen_Chnl_te;\n\t/// Indicates the CANopen device's node identifier.\n\tnodeId_u8 : USINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)681e4aff-2122-4c69-b9ce-0aefdb7b4db0_Decl_LineIds"
                 }
               }
