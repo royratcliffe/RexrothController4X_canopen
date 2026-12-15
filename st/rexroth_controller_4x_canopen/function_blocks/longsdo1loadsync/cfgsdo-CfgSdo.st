@@ -3,8 +3,8 @@ METHOD CfgSdo : BOOL
 VAR_INPUT
 	(* Byte offset in the 32-bit bank, from 0 to 3. *)
 	shift_s32 : DINT;
-	(* CANopen channel number, from 1 to 4. *)
-	channel_u8 : USINT;
+	/// CANopen channel for requesting transmission.
+	chnl_e : bds_canopen_Chnl_te;
 	(* CANopen node identifier. *)
 	nodeId_u8 : USINT;
 	(* Object dictionary index. *)
@@ -27,7 +27,7 @@ END_IF
 
 (* Validate the channel number. It must be between 1 and 4.
    Do this *before* lazy reservation of the SDO request. *)
-IF 1 > channel_u8 OR channel_u8 > 4 THEN
+IF bds_canopen_Chnl_te.BDS_CAN_NBR_E = chnl_e THEN
 	RETURN;
 END_IF
 
@@ -52,21 +52,8 @@ IF sdoReq_ps = 0 THEN
 	RETURN;
 END_IF
 
-(* Map the public 1-to-4 channel number onto the CAN channel enum. *)
-CASE channel_u8 OF
-1:
-	sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_1_D;
-2:
-	sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_2_D;
-3:
-	sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_3_D;
-4:
-	sdoReq_ps^.chnl_e := bds_canopen_Chnl_te.BDS_CAN_4_D;
-ELSE
-	RETURN;
-END_CASE
-
 (* Configure a one-byte SDO write for this bank position. *)
+sdoReq_ps^.chnl_e         := chnl_e;
 sdoReq_ps^.nodeId_u8      := nodeId_u8;
 sdoReq_ps^.index_u16      := index_u16;
 sdoReq_ps^.subIndex_u8    := subIndex_u8;
