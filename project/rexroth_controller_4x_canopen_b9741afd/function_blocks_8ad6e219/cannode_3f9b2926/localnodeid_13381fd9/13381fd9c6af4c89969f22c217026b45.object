@@ -37,13 +37,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)PROPERTY LocalNodeId : USINT",
+                  "TextBlobForSerialisation": "(string)PROPERTY LocalNodeId : USINT\n",
                   "LineInfoPersistence": "(string)13381fd9-c6af-4c89-969f-22c217026b45_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)1"
+          "UniqueIdGenerator": "(string)2"
         }
       },
       "TypeInfos": {
