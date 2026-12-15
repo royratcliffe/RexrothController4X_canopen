@@ -1,0 +1,9 @@
+(* --- Interface --- *)
+FUNCTION_BLOCK CanNode
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+	err_u16 : UINT;
+END_VAR
