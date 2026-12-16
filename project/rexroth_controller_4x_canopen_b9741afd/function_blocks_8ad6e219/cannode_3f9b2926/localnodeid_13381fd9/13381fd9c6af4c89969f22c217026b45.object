@@ -37,7 +37,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)PROPERTY LocalNodeId : USINT\n",
+                  "TextBlobForSerialisation": "(string)/// Gets the local CANopen node identifier for the configured channel.\n/// The value is zero when the channel or node configuration is invalid.\nPROPERTY LocalNodeId : USINT\n",
                   "LineInfoPersistence": "(string)13381fd9-c6af-4c89-969f-22c217026b45_Decl_LineIds"
                 }
               }

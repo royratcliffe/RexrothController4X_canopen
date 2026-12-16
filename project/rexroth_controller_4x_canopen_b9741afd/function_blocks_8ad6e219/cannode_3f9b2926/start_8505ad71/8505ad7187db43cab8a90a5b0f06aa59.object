@@ -50,7 +50,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD Start : BOOL\nVAR_INPUT\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Starts CANopen communication on the configured channel.\n///\n/// This method sends the CANopen boot-up message and makes the node ready for\n/// communication. Communication must be initialised with see InitComm first.\n/// The result is stored in startErr_u16.\nMETHOD Start : BOOL\nVAR_INPUT\nEND_VAR\n",
                   "LineInfoPersistence": "(string)8505ad71-87db-43ca-b8a9-0a5b0f06aa59_Decl_LineIds"
                 }
               }
