@@ -1,4 +1,12 @@
 (* --- Interface --- *)
+/// Represents one CANopen node and provides the basic communication lifecycle.
+///
+/// Configure the node identifier during function-block initialisation, initialise
+/// communication, then start the node. The CAN send callback must be registered
+/// before communication initialisation.
+///
+/// CANopen protocol execution and timer incrementing are handled by the CANopen
+/// library infrastructure and must not be called directly by application software.
 FUNCTION_BLOCK CanNode
 VAR_INPUT
 END_VAR
