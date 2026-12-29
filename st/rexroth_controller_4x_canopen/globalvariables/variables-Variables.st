@@ -16,4 +16,6 @@ VAR_GLOBAL
 	g_regResetApplIndcn_err_u16      : UINT;
 	g_regResetCommIndcn_l            : BOOL;
 	g_regResetCommIndcn_err_u16      : UINT;
+	g_regPdoCnsrIndcn_l              : BOOL;
+	g_regPdoCnsrIndcn_err_u16        : UINT;
 END_VAR
