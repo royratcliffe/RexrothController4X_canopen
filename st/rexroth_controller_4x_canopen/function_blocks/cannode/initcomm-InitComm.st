@@ -14,5 +14,5 @@ IF NOT regSendCanCbk() THEN
 	RETURN;
 END_IF
 
-initCommErr_u16 := bds_canopen_initComm(chnl_e, maxTime_u8);
-InitComm        := BDS_CANOPEN_NO_ERRORS_DU16 = initCommErr_u16;
+initComm_err_u16 := bds_canopen_initComm(chnl_e, maxTime_u8);
+InitComm         := BDS_CANOPEN_NO_ERRORS_DU16 = initComm_err_u16;

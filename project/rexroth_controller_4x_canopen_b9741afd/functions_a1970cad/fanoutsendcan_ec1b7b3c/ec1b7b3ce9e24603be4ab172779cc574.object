@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)WHILE RC4X.callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) <> 0)) THEN\n\t\tIF itf.SendCanCallback(chnl_e, id_u32, numBytes_u8, data_pau8) THEN\n\t\t\tEXIT;\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n",
+                  "TextBlobForSerialisation": "(string)WHILE RC4X.callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) <> 0)) THEN\n\t\tIF itf.SendCanCbk(chnl_e, id_u32, numBytes_u8, data_pau8) THEN\n\t\t\tEXIT;\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n",
                   "LineInfoPersistence": "(string)ec1b7b3c-e9e2-4603-be4a-b172779cc574_Impl_LineIds"
                 }
               }
@@ -80,7 +80,7 @@
               }
             }
           },
-          "UniqueIdGenerator": "(string)281",
+          "UniqueIdGenerator": "(string)308",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

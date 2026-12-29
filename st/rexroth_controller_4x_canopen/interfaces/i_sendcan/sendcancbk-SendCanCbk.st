@@ -1,7 +1,7 @@
 (* --- Interface --- *)
 /// Sends a CANopen frame on the indicated channel.
 /// Return TRUE to stop fan-out to further handlers, or FALSE to continue.
-METHOD SendCanCallback : BOOL
+METHOD SendCanCbk : BOOL
 VAR_INPUT
 	/// CANopen channel requesting transmission.
 	chnl_e : bds_canopen_Chnl_te;

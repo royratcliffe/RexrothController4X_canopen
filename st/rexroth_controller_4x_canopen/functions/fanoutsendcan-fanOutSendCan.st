@@ -23,7 +23,7 @@ END_VAR
 (* --- Implementation --- *)
 WHILE RC4X.callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO
 	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) <> 0)) THEN
-		IF itf.SendCanCallback(chnl_e, id_u32, numBytes_u8, data_pau8) THEN
+		IF itf.SendCanCbk(chnl_e, id_u32, numBytes_u8, data_pau8) THEN
 			EXIT;
 		END_IF
 	END_IF

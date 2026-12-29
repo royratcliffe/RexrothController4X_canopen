@@ -18,9 +18,9 @@ VAR
 	/// Node identifier configured for this channel.
 	nodeId_u8 : USINT;
 	/// Result code returned when setting the node identifier.
-	setNodeErr_u16 : UINT;
+	setNodeId_err_u16 : UINT;
 	/// Result code returned when initialising CANopen communication.
-	initCommErr_u16 : UINT;
+	initComm_err_u16 : UINT;
 	/// Result code returned when starting CANopen communication.
-	startErr_u16 : UINT;
+	start_err_u16 : UINT;
 END_VAR
