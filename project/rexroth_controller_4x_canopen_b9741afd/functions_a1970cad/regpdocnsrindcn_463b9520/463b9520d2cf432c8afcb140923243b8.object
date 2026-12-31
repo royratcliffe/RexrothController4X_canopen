@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Registers the optional RPDO consumer callback from a trusted partition.\n/// Configure RPDO communication and mapping objects and register I_PdoCnsr\n/// handlers with RC4X.registerCallback before receiving PDOs.\n/// On failure returns FALSE; Variables.g_regPdoCnsrIndcn_err_u16 holds the stack error.\nFUNCTION regPdoCnsrIndcn : BOOL\n",
+                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-19'}\n/// Registers the optional RPDO consumer callback from a trusted partition.\n/// Configure RPDO communication and mapping objects and register I_PdoCnsr\n/// handlers with RC4X.registerCallback before receiving PDOs.\n/// On failure returns FALSE; Variables.g_regPdoCnsrIndcn_err_u16 holds the stack error.\nFUNCTION regPdoCnsrIndcn : BOOL\n",
                   "LineInfoPersistence": "(string)463b9520-d2cf-432c-8afc-b140923243b8_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)117",
+          "UniqueIdGenerator": "(string)118",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

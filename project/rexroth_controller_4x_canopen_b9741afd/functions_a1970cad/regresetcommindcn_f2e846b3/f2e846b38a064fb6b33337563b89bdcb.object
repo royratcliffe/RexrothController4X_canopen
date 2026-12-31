@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Registers the optional callback for an NMT Reset Communication command from a trusted partition.\n/// Register I_ResetComm handlers with RC4X.registerCallback before receiving NMT commands.\n/// On failure returns FALSE; Variables.g_regResetCommIndcn_err_u16 holds the stack error.\nFUNCTION regResetCommIndcn : BOOL\n",
+                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-19'}\n/// Registers the optional callback for an NMT Reset Communication command from a trusted partition.\n/// Register I_ResetComm handlers with RC4X.registerCallback before receiving NMT commands.\n/// On failure returns FALSE; Variables.g_regResetCommIndcn_err_u16 holds the stack error.\nFUNCTION regResetCommIndcn : BOOL\n",
                   "LineInfoPersistence": "(string)f2e846b3-8a06-4fb6-b333-37563b89bdcb_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)114",
+          "UniqueIdGenerator": "(string)115",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

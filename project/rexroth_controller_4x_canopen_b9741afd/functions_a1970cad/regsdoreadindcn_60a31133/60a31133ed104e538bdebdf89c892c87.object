@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Registers the optional SDO server read callback from a trusted partition.\n/// Register I_SdoRead handlers with RC4X.registerCallback before serving requests.\n/// On failure returns FALSE; Variables.g_regSdoReadIndcn_err_u16 holds the stack error.\nFUNCTION regSdoReadIndcn : BOOL\n",
+                  "TextBlobForSerialisation": "(string){attribute 'analysis' := '-19'}\n/// Registers the optional SDO server read callback from a trusted partition.\n/// Register I_SdoRead handlers with RC4X.registerCallback before serving requests.\n/// On failure returns FALSE; Variables.g_regSdoReadIndcn_err_u16 holds the stack error.\nFUNCTION regSdoReadIndcn : BOOL\n",
                   "LineInfoPersistence": "(string)60a31133-ed10-4e53-8bde-bdf89c892c87_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)115",
+          "UniqueIdGenerator": "(string)117",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

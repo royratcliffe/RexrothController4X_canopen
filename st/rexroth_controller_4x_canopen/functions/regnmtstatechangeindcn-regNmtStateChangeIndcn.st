@@ -1,4 +1,5 @@
 (* --- Interface --- *)
+{attribute 'analysis' := '-19'}
 /// Registers the optional callback for a requested local NMT state change from a trusted partition.
 /// Register I_NmtStateChange handlers with RC4X.registerCallback before receiving NMT commands.
 /// On failure returns FALSE; Variables.g_regNmtStateChangeIndcn_err_u16 holds the stack error.

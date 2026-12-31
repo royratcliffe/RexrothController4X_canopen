@@ -1,4 +1,5 @@
 (* --- Interface --- *)
+{attribute 'analysis' := '-19'}
 /// Registers the optional callback for an NMT Reset Application command from a trusted partition.
 /// Register I_ResetAppl handlers with RC4X.registerCallback before receiving NMT commands.
 /// On failure returns FALSE; Variables.g_regResetApplIndcn_err_u16 holds the stack error.

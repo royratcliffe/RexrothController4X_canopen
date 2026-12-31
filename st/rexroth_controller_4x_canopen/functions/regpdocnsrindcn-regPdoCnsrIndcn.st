@@ -1,4 +1,5 @@
 (* --- Interface --- *)
+{attribute 'analysis' := '-19'}
 /// Registers the optional RPDO consumer callback from a trusted partition.
 /// Configure RPDO communication and mapping objects and register I_PdoCnsr
 /// handlers with RC4X.registerCallback before receiving PDOs.

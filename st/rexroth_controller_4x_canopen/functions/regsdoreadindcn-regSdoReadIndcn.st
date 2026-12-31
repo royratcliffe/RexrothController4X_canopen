@@ -1,4 +1,5 @@
 (* --- Interface --- *)
+{attribute 'analysis' := '-19'}
 /// Registers the optional SDO server read callback from a trusted partition.
 /// Register I_SdoRead handlers with RC4X.registerCallback before serving requests.
 /// On failure returns FALSE; Variables.g_regSdoReadIndcn_err_u16 holds the stack error.

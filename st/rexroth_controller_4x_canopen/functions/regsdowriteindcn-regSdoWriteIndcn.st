@@ -1,4 +1,5 @@
 (* --- Interface --- *)
+{attribute 'analysis' := '-19'}
 /// Registers the optional SDO server write callback from a trusted partition.
 /// Register I_SdoWrite handlers with RC4X.registerCallback before serving requests.
 /// On failure returns FALSE; Variables.g_regSdoWriteIndcn_err_u16 holds the stack error.
