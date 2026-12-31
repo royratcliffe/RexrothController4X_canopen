@@ -82,7 +82,10 @@ IF sdoReq_ps^.enable_l THEN
 		sdoReq_ps^.enable_l := FALSE;
 	END_IF
 ELSE
-	head    := SdoReq.g_heap.cdr(head);
+	head := SdoReq.g_heap.cdr(head);
+	(* Reset the cycle counter for the next request in the queue.
+	   This reports zero cycles for this fan-out notification.
+	   Zero cycles indicate that the request has just been removed. *)
 	cyc_u16 := 0;
 END_IF
 
