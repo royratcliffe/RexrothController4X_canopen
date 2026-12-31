@@ -37,7 +37,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)METHOD ReqInProg : BOOL\nVAR_INPUT\n\tsdoReq_e : SdoReq_t;\n\tinProg_l : BOOL;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)METHOD ReqInProg : BOOL\nVAR_INPUT\n\t/// Handle of the SDO request to be checked.\n\tsdoReq_e : SdoReq_t;\n\t/// Indicates whether the SDO request's CANopen bus operation is currently in progress.\n\tinProg_l : BOOL;\n\t/// Number of scan cycles elapsed for the current SDO request.\n\tcyc_u16 : UINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)5a21f99a-11a6-4d8f-9f5d-17cd1954a72f_Decl_LineIds"
                 }
               }

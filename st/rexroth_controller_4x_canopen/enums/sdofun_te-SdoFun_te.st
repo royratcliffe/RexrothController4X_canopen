@@ -2,9 +2,7 @@
 {attribute 'qualified_only'}
 {attribute 'strict'}
 TYPE SdoFun_te : (
-		write,
-		read,
-		writeLocal,
-		readLocal
+		write_E,
+		read_E
 	);
 END_TYPE

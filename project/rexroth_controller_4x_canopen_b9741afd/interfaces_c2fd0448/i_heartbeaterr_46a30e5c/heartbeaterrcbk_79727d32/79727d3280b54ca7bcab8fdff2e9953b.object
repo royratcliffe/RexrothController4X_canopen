@@ -1,0 +1,57 @@
+{
+  "payload": {
+    "meta": {
+      "Graph": {
+        "@Type": "81297157",
+        "@Value": {
+          "Guid": "(Guid)79727d32-80b5-4ca7-bcab-8fdff2e9953b",
+          "ParentGuid": "(Guid)46a30e5c-465b-469b-a252-05d75c9d0e75",
+          "Name": "(string)HeartbeatErrCbk",
+          "Properties": {
+            "@Type": "2c41fa04:IDictionary",
+            "@Value": {}
+          },
+          "TypeGuid": "(Guid)f89f7675-27f1-46b3-8abb-b7da8e774ffd",
+          "EmbeddedTypeGuids": {
+            "@Type": "[Guid]",
+            "@Value": [
+              "(Guid)a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+            ]
+          }
+        }
+      },
+      "TypeInfos": {
+        "2c41fa04": "{2c41fa04-1834-41c1-816e-303c7aa2c05b}",
+        "81297157": "{81297157-7ec9-45ce-845e-84cab2b88ade}",
+        "Guid": "System.Guid",
+        "string": "System.String"
+      }
+    },
+    "object": {
+      "Graph": {
+        "@Type": "f89f7675",
+        "@Value": {
+          "Interface": {
+            "@Type": "a9ed5b7e",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)/// Reports CANopen boot-up, heartbeat start or heartbeat loss for a monitored node.\nMETHOD HeartbeatErrCbk\nVAR_INPUT\n\t/// CANopen channel monitoring the node.\n\tchnl_e : bds_canopen_Chnl_te;\n\t/// Node ID of the monitored device.\n\tnodeId_u8 : USINT;\n\t/// Heartbeat monitor event.\n\terror_e : bds_canopen_errorspec_te;\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)79727d32-80b5-4ca7-bcab-8fdff2e9953b_Decl_LineIds"
+                }
+              }
+            }
+          }
+        }
+      },
+      "TypeInfos": {
+        "a9ed5b7e": "{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}",
+        "f3878285": "{f3878285-8e4f-490b-bb1b-9acbb7eb04db}",
+        "f89f7675": "{f89f7675-27f1-46b3-8abb-b7da8e774ffd}",
+        "string": "System.String"
+      }
+    }
+  },
+  "FormatVersion": "1.0"
+}

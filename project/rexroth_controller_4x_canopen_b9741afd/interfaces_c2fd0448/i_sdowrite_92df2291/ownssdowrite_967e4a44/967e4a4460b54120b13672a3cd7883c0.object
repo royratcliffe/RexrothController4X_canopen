@@ -1,0 +1,57 @@
+{
+  "payload": {
+    "meta": {
+      "Graph": {
+        "@Type": "81297157",
+        "@Value": {
+          "Guid": "(Guid)967e4a44-60b5-4120-b136-72a3cd7883c0",
+          "ParentGuid": "(Guid)92df2291-3656-437e-914d-cd1a11a31304",
+          "Name": "(string)OwnsSdoWrite",
+          "Properties": {
+            "@Type": "2c41fa04:IDictionary",
+            "@Value": {}
+          },
+          "TypeGuid": "(Guid)f89f7675-27f1-46b3-8abb-b7da8e774ffd",
+          "EmbeddedTypeGuids": {
+            "@Type": "[Guid]",
+            "@Value": [
+              "(Guid)a9ed5b7e-75c5-4651-af16-d2c27e98cb94"
+            ]
+          }
+        }
+      },
+      "TypeInfos": {
+        "2c41fa04": "{2c41fa04-1834-41c1-816e-303c7aa2c05b}",
+        "81297157": "{81297157-7ec9-45ce-845e-84cab2b88ade}",
+        "Guid": "System.Guid",
+        "string": "System.String"
+      }
+    },
+    "object": {
+      "Graph": {
+        "@Type": "f89f7675",
+        "@Value": {
+          "Interface": {
+            "@Type": "a9ed5b7e",
+            "@Value": {
+              "TextDocument": {
+                "@Type": "f3878285",
+                "@Value": {
+                  "TextBlobForSerialisation": "(string)/// Returns TRUE if this handler owns writes to the object on the specified channel.\n/// This check must have no side effects; more than one handler may be queried.\nMETHOD OwnsSdoWrite : BOOL\nVAR_INPUT\n\tchnl_e      : bds_canopen_Chnl_te;\n\tindex_u16   : UINT;\n\tsubIndex_u8 : USINT;\nEND_VAR\n",
+                  "LineInfoPersistence": "(string)967e4a44-60b5-4120-b136-72a3cd7883c0_Decl_LineIds"
+                }
+              }
+            }
+          }
+        }
+      },
+      "TypeInfos": {
+        "a9ed5b7e": "{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}",
+        "f3878285": "{f3878285-8e4f-490b-bb1b-9acbb7eb04db}",
+        "f89f7675": "{f89f7675-27f1-46b3-8abb-b7da8e774ffd}",
+        "string": "System.String"
+      }
+    }
+  },
+  "FormatVersion": "1.0"
+}
