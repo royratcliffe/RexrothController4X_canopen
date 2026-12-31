@@ -7,7 +7,6 @@
 
 # Ignore everything
 /*
-!/st/
 
 # Do not ignore .gitignore files
 !.gitignore
@@ -30,3 +29,8 @@ project/**/*.theirs
 
 # Ignore .apsession
 .apsession
+
+# Do not ignore project documentation and source directories
+!/README.md
+!/RexrothController4X_canopen.xml
+!/st/
