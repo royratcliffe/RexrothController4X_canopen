@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
-  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP22 Patch 6" creationDateTime="2026-12-24T19:25:01.5538701" />
-  <contentHeader name="Rexroth Controller 4x CANopen" version="0.1.2.36" modificationDateTime="2026-12-16T14:51:34.5465576" organization="Roy Ratcliffe" author="Roy Ratcliffe">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP22 Patch 6" creationDateTime="2026-12-31T09:57:46.5719321" />
+  <contentHeader name="Rexroth Controller 4x CANopen" version="0.2.1.0" modificationDateTime="2026-12-31T09:49:00.0090424" organization="Roy Ratcliffe" author="Roy Ratcliffe">
     <Comment>A battle-tested CANopen SDO command centre that schedules, processes and tracks remote or local object-dictionary reads and writes with reliable resource management and CiA-301 abort reporting</Comment>
     <coordinateInfo>
       <fbd>
@@ -29,7 +29,7 @@
           <property name="Released" type="boolean">false</property>
           <property name="SIL2" type="boolean">true</property>
           <property name="Title" type="string">Rexroth Controller 4x CANopen</property>
-          <property name="Version" type="version">0.1.2.36</property>
+          <property name="Version" type="version">0.2.1.0</property>
           <property name="library-category-list" type="library-category-list" />
         </ProjectInformation>
       </data>
@@ -328,7 +328,7 @@ END_TYPE
         </interface>
         <body>
           <ST>
-            <xhtml xmlns="http://www.w3.org/1999/xhtml">GetLibVersionNumber := 66084;
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">GetLibVersionNumber := 131328;
 </xhtml>
           </ST>
         </body>
@@ -361,9 +361,9 @@ END_VAR</xhtml>
         <body>
           <ST>
             <xhtml xmlns="http://www.w3.org/1999/xhtml">GetLibVersion.uiMajor := 0;
-GetLibVersion.uiMinor := 1;
-GetLibVersion.uiServicePack := 2;
-GetLibVersion.uiPatch := 36;
+GetLibVersion.uiMinor := 2;
+GetLibVersion.uiServicePack := 1;
+GetLibVersion.uiPatch := 0;
 </xhtml>
           </ST>
         </body>
@@ -411,8 +411,7 @@ END_VAR</xhtml>
 FUNCTION IsLibReleased : BOOL
 VAR_INPUT
 	
-END_VAR
-</xhtml>
+END_VAR</xhtml>
             </InterfaceAsPlainText>
           </data>
         </addData>
@@ -549,6 +548,1146 @@ END_VAR
           </data>
         </addData>
       </pou>
+      <pou name="fanOutCnsrEmcy" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <variable name="emcyNum_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="errorReg_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="emcy_ps">
+              <type>
+                <pointer>
+                  <baseType>
+                    <derived name="bds_canopen_emcy_ts" />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_CnsrEmcy handlers.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutCnsrEmcy
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	emcyNum_u8  : USINT;
+	errorReg_u8 : USINT;
+	emcy_ps     : POINTER TO bds_canopen_emcy_ts;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_CnsrEmcy;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="flagsHas">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_CnsrEmcy" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_CnsrEmcy handlers.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutCnsrEmcy
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	emcyNum_u8  : USINT;
+	errorReg_u8 : USINT;
+	emcy_ps     : POINTER TO bds_canopen_emcy_ts;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_CnsrEmcy;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Notifies all matching I_CnsrEmcy handlers.
+ Zero flags match all channels; otherwise bit chnl_e selects the channel.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">WHILE RC4X.callbackFanoutHasNext(opaque, itf =&gt; itfHas, flags =&gt; flagsHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) &lt;&gt; 0)) THEN
+		itf.CnsrEmcyIndcn(chnl_e, emcyNum_u8, errorReg_u8, emcy_ps);
+	END_IF
+END_WHILE
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_CnsrEmcy handlers.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutCnsrEmcy
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	emcyNum_u8  : USINT;
+	errorReg_u8 : USINT;
+	emcy_ps     : POINTER TO bds_canopen_emcy_ts;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_CnsrEmcy;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="fanOutHeartbeatErr" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <variable name="nodeId_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="error_e">
+              <type>
+                <derived name="bds_canopen_errorspec_te" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_HeartbeatErr handlers.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutHeartbeatErr
+VAR_INPUT
+	chnl_e    : bds_canopen_Chnl_te;
+	nodeId_u8 : USINT;
+	error_e   : bds_canopen_errorspec_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_HeartbeatErr;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="flagsHas">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_HeartbeatErr" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_HeartbeatErr handlers.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutHeartbeatErr
+VAR_INPUT
+	chnl_e    : bds_canopen_Chnl_te;
+	nodeId_u8 : USINT;
+	error_e   : bds_canopen_errorspec_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_HeartbeatErr;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Notifies all matching I_HeartbeatErr handlers.
+ Zero flags match all channels; otherwise bit chnl_e selects the channel.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">WHILE RC4X.callbackFanoutHasNext(opaque, itf =&gt; itfHas, flags =&gt; flagsHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) &lt;&gt; 0)) THEN
+		itf.HeartbeatErrCbk(chnl_e, nodeId_u8, error_e);
+	END_IF
+END_WHILE
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_HeartbeatErr handlers.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutHeartbeatErr
+VAR_INPUT
+	chnl_e    : bds_canopen_Chnl_te;
+	nodeId_u8 : USINT;
+	error_e   : bds_canopen_errorspec_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_HeartbeatErr;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="fanOutNmtStateChange" pouType="function">
+        <interface>
+          <returnType>
+            <BOOL />
+          </returnType>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> CANopen channel of the local node.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="newState_e">
+              <type>
+                <derived name="bds_canopen_nodeState_te" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Requested NMT state, not the current state.</xhtml>
+              </documentation>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies registered I_NmtStateChange handlers before the local NMT state changes.
+/// A handler with zero registration flags matches every channel. Otherwise, the
+/// bit at position chnl_e (zero-based) must be set in the handler's flags.
+///
+/// For an Operational request, returns FALSE if any matching handler returns
+/// FALSE. All matching handlers are notified even after a veto. Returns TRUE
+/// if no handler matches, or for any other target state regardless of handler results.
+/// The trampoline passes the Operational decision to bds_canopen_CallbackStatus.
+FUNCTION fanOutNmtStateChange : BOOL
+VAR_INPUT
+	/// CANopen channel of the local node.
+	chnl_e : bds_canopen_Chnl_te;
+	/// Requested NMT state, not the current state.
+	newState_e : bds_canopen_nodeState_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_NmtStateChange;
+	result   : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="flagsHas">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_NmtStateChange" />
+              </type>
+            </variable>
+            <variable name="result">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies registered I_NmtStateChange handlers before the local NMT state changes.
+/// A handler with zero registration flags matches every channel. Otherwise, the
+/// bit at position chnl_e (zero-based) must be set in the handler's flags.
+///
+/// For an Operational request, returns FALSE if any matching handler returns
+/// FALSE. All matching handlers are notified even after a veto. Returns TRUE
+/// if no handler matches, or for any other target state regardless of handler results.
+/// The trampoline passes the Operational decision to bds_canopen_CallbackStatus.
+FUNCTION fanOutNmtStateChange : BOOL
+VAR_INPUT
+	/// CANopen channel of the local node.
+	chnl_e : bds_canopen_Chnl_te;
+	/// Requested NMT state, not the current state.
+	newState_e : bds_canopen_nodeState_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_NmtStateChange;
+	result   : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Notifies registered I_NmtStateChange handlers before the local NMT state changes.
+ A handler with zero registration flags matches every channel. Otherwise, the
+ bit at position chnl_e (zero-based) must be set in the handler's flags.
+
+ For an Operational request, returns FALSE if any matching handler returns
+ FALSE. All matching handlers are notified even after a veto. Returns TRUE
+ if no handler matches, or for any other target state regardless of handler results.
+ The trampoline passes the Operational decision to bds_canopen_CallbackStatus.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">fanOutNmtStateChange := TRUE;
+
+WHILE RC4X.callbackFanoutHasNext(opaque, itf =&gt; itfHas, flags =&gt; flagsHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) &lt;&gt; 0)) THEN
+		result := itf.NmtStateChangeIndcn(chnl_e, newState_e);
+
+		IF newState_e = bds_canopen_nodeState_te.BDS_CANOPEN_OPERATIONAL_E AND NOT result THEN
+			fanOutNmtStateChange := FALSE;
+		END_IF
+	END_IF
+END_WHILE
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies registered I_NmtStateChange handlers before the local NMT state changes.
+/// A handler with zero registration flags matches every channel. Otherwise, the
+/// bit at position chnl_e (zero-based) must be set in the handler's flags.
+///
+/// For an Operational request, returns FALSE if any matching handler returns
+/// FALSE. All matching handlers are notified even after a veto. Returns TRUE
+/// if no handler matches, or for any other target state regardless of handler results.
+/// The trampoline passes the Operational decision to bds_canopen_CallbackStatus.
+FUNCTION fanOutNmtStateChange : BOOL
+VAR_INPUT
+	/// CANopen channel of the local node.
+	chnl_e : bds_canopen_Chnl_te;
+	/// Requested NMT state, not the current state.
+	newState_e : bds_canopen_nodeState_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_NmtStateChange;
+	result   : BOOL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="fanOutPdoCnsr" pouType="function">
+        <interface>
+          <returnType>
+            <UINT />
+          </returnType>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <variable name="pdoNum_u16">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="pdoState_e">
+              <type>
+                <derived name="bds_canopen_pdoState_te" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_PdoCnsr handlers. Returns the first nonzero status, or zero.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutPdoCnsr : UINT
+VAR_INPUT
+	chnl_e     : bds_canopen_Chnl_te;
+	pdoNum_u16 : UINT;
+	pdoState_e : bds_canopen_pdoState_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_PdoCnsr;
+	result   : UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="flagsHas">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_PdoCnsr" />
+              </type>
+            </variable>
+            <variable name="result">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_PdoCnsr handlers. Returns the first nonzero status, or zero.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutPdoCnsr : UINT
+VAR_INPUT
+	chnl_e     : bds_canopen_Chnl_te;
+	pdoNum_u16 : UINT;
+	pdoState_e : bds_canopen_pdoState_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_PdoCnsr;
+	result   : UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Notifies all matching I_PdoCnsr handlers. Returns the first nonzero status, or zero.
+ Zero flags match all channels; otherwise bit chnl_e selects the channel.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">fanOutPdoCnsr := BDS_CANOPEN_NO_ERRORS_DU16;
+
+WHILE RC4X.callbackFanoutHasNext(opaque, itf =&gt; itfHas, flags =&gt; flagsHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) &lt;&gt; 0)) THEN
+		result := itf.PdoCnsrIndcn(chnl_e, pdoNum_u16, pdoState_e);
+
+		IF fanOutPdoCnsr = BDS_CANOPEN_NO_ERRORS_DU16 THEN
+			fanOutPdoCnsr := result;
+		END_IF
+	END_IF
+END_WHILE
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_PdoCnsr handlers. Returns the first nonzero status, or zero.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutPdoCnsr : UINT
+VAR_INPUT
+	chnl_e     : bds_canopen_Chnl_te;
+	pdoNum_u16 : UINT;
+	pdoState_e : bds_canopen_pdoState_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_PdoCnsr;
+	result   : UINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="fanOutResetAppl" pouType="function">
+        <interface>
+          <returnType>
+            <UINT />
+          </returnType>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_ResetAppl handlers. Returns the first nonzero status, or zero.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutResetAppl : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_ResetAppl;
+	result   : UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="flagsHas">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_ResetAppl" />
+              </type>
+            </variable>
+            <variable name="result">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_ResetAppl handlers. Returns the first nonzero status, or zero.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutResetAppl : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_ResetAppl;
+	result   : UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Notifies all matching I_ResetAppl handlers. Returns the first nonzero status, or zero.
+ Zero flags match all channels; otherwise bit chnl_e selects the channel.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">fanOutResetAppl := BDS_CANOPEN_NO_ERRORS_DU16;
+
+WHILE RC4X.callbackFanoutHasNext(opaque, itf =&gt; itfHas, flags =&gt; flagsHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) &lt;&gt; 0)) THEN
+		result := itf.ResetApplIndcn(chnl_e);
+
+		IF fanOutResetAppl = BDS_CANOPEN_NO_ERRORS_DU16 THEN
+			fanOutResetAppl := result;
+		END_IF
+	END_IF
+END_WHILE
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_ResetAppl handlers. Returns the first nonzero status, or zero.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutResetAppl : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_ResetAppl;
+	result   : UINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="fanOutResetComm" pouType="function">
+        <interface>
+          <returnType>
+            <UINT />
+          </returnType>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_ResetComm handlers. Returns the first nonzero status, or zero.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutResetComm : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_ResetComm;
+	result   : UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="flagsHas">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_ResetComm" />
+              </type>
+            </variable>
+            <variable name="result">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_ResetComm handlers. Returns the first nonzero status, or zero.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutResetComm : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_ResetComm;
+	result   : UINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Notifies all matching I_ResetComm handlers. Returns the first nonzero status, or zero.
+ Zero flags match all channels; otherwise bit chnl_e selects the channel.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">fanOutResetComm := BDS_CANOPEN_NO_ERRORS_DU16;
+
+WHILE RC4X.callbackFanoutHasNext(opaque, itf =&gt; itfHas, flags =&gt; flagsHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) &lt;&gt; 0)) THEN
+		result := itf.ResetCommIndcn(chnl_e);
+
+		IF fanOutResetComm = BDS_CANOPEN_NO_ERRORS_DU16 THEN
+			fanOutResetComm := result;
+		END_IF
+	END_IF
+END_WHILE
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Notifies all matching I_ResetComm handlers. Returns the first nonzero status, or zero.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+FUNCTION fanOutResetComm : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_ResetComm;
+	result   : UINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="fanOutSdoRead" pouType="function">
+        <interface>
+          <returnType>
+            <derived name="bds_canopen_ret_te" />
+          </returnType>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <variable name="index_u16">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="subIndex_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="sdoNum_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches an SDO read to the sole I_SdoRead owner of the object.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+/// No owner leaves normal stack handling in place. Multiple owners return
+/// BDS_CANOPEN_INTERNAL_INCOMP_E without invoking any indication.
+FUNCTION fanOutSdoRead : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_SdoRead;
+	owner    : I_SdoRead;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="flagsHas">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_SdoRead" />
+              </type>
+            </variable>
+            <variable name="owner">
+              <type>
+                <derived name="I_SdoRead" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches an SDO read to the sole I_SdoRead owner of the object.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+/// No owner leaves normal stack handling in place. Multiple owners return
+/// BDS_CANOPEN_INTERNAL_INCOMP_E without invoking any indication.
+FUNCTION fanOutSdoRead : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_SdoRead;
+	owner    : I_SdoRead;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Dispatches an SDO read to the sole I_SdoRead owner of the object.
+ Zero flags match all channels; otherwise bit chnl_e selects the channel.
+ No owner leaves normal stack handling in place. Multiple owners return
+ BDS_CANOPEN_INTERNAL_INCOMP_E without invoking any indication.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">WHILE RC4X.callbackFanoutHasNext(opaque, itf =&gt; itfHas, flags =&gt; flagsHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) &lt;&gt; 0)) THEN
+		IF itf.OwnsSdoRead(chnl_e, index_u16, subIndex_u8) THEN
+			IF owner &lt;&gt; 0 THEN
+				fanOutSdoRead := bds_canopen_ret_te.BDS_CANOPEN_INTERNAL_INCOMP_E;
+				RETURN;
+			END_IF
+
+			owner := itf;
+		END_IF
+	END_IF
+END_WHILE
+
+IF owner = 0 THEN
+	fanOutSdoRead := bds_canopen_ret_te.BDS_CANOPEN_OK_E;
+ELSE
+	fanOutSdoRead := owner.SdoReadIndcn(chnl_e, index_u16, subIndex_u8, sdoNum_u8);
+END_IF
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches an SDO read to the sole I_SdoRead owner of the object.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+/// No owner leaves normal stack handling in place. Multiple owners return
+/// BDS_CANOPEN_INTERNAL_INCOMP_E without invoking any indication.
+FUNCTION fanOutSdoRead : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_SdoRead;
+	owner    : I_SdoRead;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="fanOutSdoWrite" pouType="function">
+        <interface>
+          <returnType>
+            <derived name="bds_canopen_ret_te" />
+          </returnType>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <variable name="index_u16">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="subIndex_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="sdoNum_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches an SDO write to the sole I_SdoWrite owner of the object.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+/// No owner leaves normal stack handling in place. Multiple owners return
+/// BDS_CANOPEN_INTERNAL_INCOMP_E without invoking any indication.
+FUNCTION fanOutSdoWrite : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_SdoWrite;
+	owner    : I_SdoWrite;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <localVars>
+            <variable name="opaque">
+              <type>
+                <USINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="itfHas">
+              <type>
+                <derived name="__SYSTEM.IQueryInterface" />
+              </type>
+            </variable>
+            <variable name="flagsHas">
+              <type>
+                <BYTE />
+              </type>
+            </variable>
+            <variable name="itf">
+              <type>
+                <derived name="I_SdoWrite" />
+              </type>
+            </variable>
+            <variable name="owner">
+              <type>
+                <derived name="I_SdoWrite" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches an SDO write to the sole I_SdoWrite owner of the object.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+/// No owner leaves normal stack handling in place. Multiple owners return
+/// BDS_CANOPEN_INTERNAL_INCOMP_E without invoking any indication.
+FUNCTION fanOutSdoWrite : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_SdoWrite;
+	owner    : I_SdoWrite;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Dispatches an SDO write to the sole I_SdoWrite owner of the object.
+ Zero flags match all channels; otherwise bit chnl_e selects the channel.
+ No owner leaves normal stack handling in place. Multiple owners return
+ BDS_CANOPEN_INTERNAL_INCOMP_E without invoking any indication.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">WHILE RC4X.callbackFanoutHasNext(opaque, itf =&gt; itfHas, flags =&gt; flagsHas) DO
+	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) &lt;&gt; 0)) THEN
+		IF itf.OwnsSdoWrite(chnl_e, index_u16, subIndex_u8) THEN
+			IF owner &lt;&gt; 0 THEN
+				fanOutSdoWrite := bds_canopen_ret_te.BDS_CANOPEN_INTERNAL_INCOMP_E;
+				RETURN;
+			END_IF
+
+			owner := itf;
+		END_IF
+	END_IF
+END_WHILE
+
+IF owner = 0 THEN
+	fanOutSdoWrite := bds_canopen_ret_te.BDS_CANOPEN_OK_E;
+ELSE
+	fanOutSdoWrite := owner.SdoWriteIndcn(chnl_e, index_u16, subIndex_u8, sdoNum_u8);
+END_IF
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Dispatches an SDO write to the sole I_SdoWrite owner of the object.
+/// Zero flags match all channels; otherwise bit chnl_e selects the channel.
+/// No owner leaves normal stack handling in place. Multiple owners return
+/// BDS_CANOPEN_INTERNAL_INCOMP_E without invoking any indication.
+FUNCTION fanOutSdoWrite : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
+END_VAR
+VAR
+	opaque   : USINT := 0;
+	itfHas   : __SYSTEM.IQueryInterface;
+	flagsHas : BYTE;
+	itf      : I_SdoWrite;
+	owner    : I_SdoWrite;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
       <pou name="fanOutSendCan" pouType="function">
         <interface>
           <inputVars>
@@ -678,7 +1817,7 @@ END_VAR
           <ST>
             <xhtml xmlns="http://www.w3.org/1999/xhtml">WHILE RC4X.callbackFanoutHasNext(opaque, itf =&gt; itfHas, flags =&gt; flagsHas) DO
 	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) &lt;&gt; 0)) THEN
-		IF itf.SendCanCallback(chnl_e, id_u32, numBytes_u8, data_pau8) THEN
+		IF itf.SendCanCbk(chnl_e, id_u32, numBytes_u8, data_pau8) THEN
 			EXIT;
 		END_IF
 	END_IF
@@ -864,6 +2003,344 @@ END_VAR
           </data>
         </addData>
       </pou>
+      <pou name="regCnsrEmcyIndcn" pouType="function">
+        <interface>
+          <returnType>
+            <BOOL />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the optional EMCY consumer callback from a trusted partition.
+ Register I_CnsrEmcy handlers with RC4X.registerCallback before reception starts.
+ On failure returns FALSE; Variables.g_regCnsrEmcyIndcn_err_u16 holds the stack error.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT g_regCnsrEmcyIndcn_l THEN
+	g_regCnsrEmcyIndcn_err_u16 := bds_canopen_regCnsrEmcyIndcn(ADR(trampolineCnsrEmcy));
+	g_regCnsrEmcyIndcn_l       := BDS_CANOPEN_NO_ERRORS_DU16 = g_regCnsrEmcyIndcn_err_u16;
+END_IF
+
+regCnsrEmcyIndcn := g_regCnsrEmcyIndcn_l;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'analysis' := '-19'}
+/// Registers the optional EMCY consumer callback from a trusted partition.
+/// Register I_CnsrEmcy handlers with RC4X.registerCallback before reception starts.
+/// On failure returns FALSE; Variables.g_regCnsrEmcyIndcn_err_u16 holds the stack error.
+FUNCTION regCnsrEmcyIndcn : BOOL
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="regHeartbeatErrCbk" pouType="function">
+        <interface>
+          <returnType>
+            <BOOL />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the optional heartbeat monitor callback from a trusted partition.
+ Register I_HeartbeatErr handlers with RC4X.registerCallback before monitoring starts.
+ On failure returns FALSE; Variables.g_regHeartbeatErrCbk_err_u16 holds the stack error.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT g_regHeartbeatErrCbk_l THEN
+	g_regHeartbeatErrCbk_err_u16 := bds_canopen_regHeartbeatErrCbk(ADR(trampolineHeartbeatErr));
+	g_regHeartbeatErrCbk_l       := BDS_CANOPEN_NO_ERRORS_DU16 = g_regHeartbeatErrCbk_err_u16;
+END_IF
+
+regHeartbeatErrCbk := g_regHeartbeatErrCbk_l;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'analysis' := '-19'}
+/// Registers the optional heartbeat monitor callback from a trusted partition.
+/// Register I_HeartbeatErr handlers with RC4X.registerCallback before monitoring starts.
+/// On failure returns FALSE; Variables.g_regHeartbeatErrCbk_err_u16 holds the stack error.
+FUNCTION regHeartbeatErrCbk : BOOL
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="regNmtStateChangeIndcn" pouType="function">
+        <interface>
+          <returnType>
+            <BOOL />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the optional callback for a requested local NMT state change from a trusted partition.
+ Register I_NmtStateChange handlers with RC4X.registerCallback before receiving NMT commands.
+ On failure returns FALSE; Variables.g_regNmtStateChangeIndcn_err_u16 holds the stack error.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT g_regNmtStateChangeIndcn_l THEN
+	g_regNmtStateChangeIndcn_err_u16 := bds_canopen_regNmtStateChangeIndcn(ADR(trampolineNmtStateChange));
+	g_regNmtStateChangeIndcn_l       := BDS_CANOPEN_NO_ERRORS_DU16 = g_regNmtStateChangeIndcn_err_u16;
+END_IF
+
+regNmtStateChangeIndcn := g_regNmtStateChangeIndcn_l;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'analysis' := '-19'}
+/// Registers the optional callback for a requested local NMT state change from a trusted partition.
+/// Register I_NmtStateChange handlers with RC4X.registerCallback before receiving NMT commands.
+/// On failure returns FALSE; Variables.g_regNmtStateChangeIndcn_err_u16 holds the stack error.
+FUNCTION regNmtStateChangeIndcn : BOOL
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="regPdoCnsrIndcn" pouType="function">
+        <interface>
+          <returnType>
+            <BOOL />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the optional RPDO consumer callback from a trusted partition.
+ Configure RPDO communication and mapping objects and register I_PdoCnsr
+ handlers with RC4X.registerCallback before receiving PDOs.
+ On failure returns FALSE; Variables.g_regPdoCnsrIndcn_err_u16 holds the stack error.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT g_regPdoCnsrIndcn_l THEN
+	g_regPdoCnsrIndcn_err_u16 := bds_canopen_regPdoCnsrIndcn(ADR(trampolinePdoCnsr));
+	g_regPdoCnsrIndcn_l       := BDS_CANOPEN_NO_ERRORS_DU16 = g_regPdoCnsrIndcn_err_u16;
+END_IF
+
+regPdoCnsrIndcn := g_regPdoCnsrIndcn_l;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'analysis' := '-19'}
+/// Registers the optional RPDO consumer callback from a trusted partition.
+/// Configure RPDO communication and mapping objects and register I_PdoCnsr
+/// handlers with RC4X.registerCallback before receiving PDOs.
+/// On failure returns FALSE; Variables.g_regPdoCnsrIndcn_err_u16 holds the stack error.
+FUNCTION regPdoCnsrIndcn : BOOL
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="regResetApplIndcn" pouType="function">
+        <interface>
+          <returnType>
+            <BOOL />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the optional callback for an NMT Reset Application command from a trusted partition.
+ Register I_ResetAppl handlers with RC4X.registerCallback before receiving NMT commands.
+ On failure returns FALSE; Variables.g_regResetApplIndcn_err_u16 holds the stack error.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT g_regResetApplIndcn_l THEN
+	g_regResetApplIndcn_err_u16 := bds_canopen_regResetApplIndcn(ADR(trampolineResetAppl));
+	g_regResetApplIndcn_l       := BDS_CANOPEN_NO_ERRORS_DU16 = g_regResetApplIndcn_err_u16;
+END_IF
+
+regResetApplIndcn := g_regResetApplIndcn_l;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'analysis' := '-19'}
+/// Registers the optional callback for an NMT Reset Application command from a trusted partition.
+/// Register I_ResetAppl handlers with RC4X.registerCallback before receiving NMT commands.
+/// On failure returns FALSE; Variables.g_regResetApplIndcn_err_u16 holds the stack error.
+FUNCTION regResetApplIndcn : BOOL
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="regResetCommIndcn" pouType="function">
+        <interface>
+          <returnType>
+            <BOOL />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the optional callback for an NMT Reset Communication command from a trusted partition.
+ Register I_ResetComm handlers with RC4X.registerCallback before receiving NMT commands.
+ On failure returns FALSE; Variables.g_regResetCommIndcn_err_u16 holds the stack error.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT g_regResetCommIndcn_l THEN
+	g_regResetCommIndcn_err_u16 := bds_canopen_regResetCommIndcn(ADR(trampolineResetComm));
+	g_regResetCommIndcn_l       := BDS_CANOPEN_NO_ERRORS_DU16 = g_regResetCommIndcn_err_u16;
+END_IF
+
+regResetCommIndcn := g_regResetCommIndcn_l;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'analysis' := '-19'}
+/// Registers the optional callback for an NMT Reset Communication command from a trusted partition.
+/// Register I_ResetComm handlers with RC4X.registerCallback before receiving NMT commands.
+/// On failure returns FALSE; Variables.g_regResetCommIndcn_err_u16 holds the stack error.
+FUNCTION regResetCommIndcn : BOOL
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="regSdoReadIndcn" pouType="function">
+        <interface>
+          <returnType>
+            <BOOL />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the optional SDO server read callback from a trusted partition.
+ Register I_SdoRead handlers with RC4X.registerCallback before serving requests.
+ On failure returns FALSE; Variables.g_regSdoReadIndcn_err_u16 holds the stack error.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT g_regSdoReadIndcn_l THEN
+	g_regSdoReadIndcn_err_u16 := bds_canopen_regSdoReadIndcn(ADR(trampolineSdoRead));
+	g_regSdoReadIndcn_l       := BDS_CANOPEN_NO_ERRORS_DU16 = g_regSdoReadIndcn_err_u16;
+END_IF
+
+regSdoReadIndcn := g_regSdoReadIndcn_l;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'analysis' := '-19'}
+/// Registers the optional SDO server read callback from a trusted partition.
+/// Register I_SdoRead handlers with RC4X.registerCallback before serving requests.
+/// On failure returns FALSE; Variables.g_regSdoReadIndcn_err_u16 holds the stack error.
+FUNCTION regSdoReadIndcn : BOOL
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="regSdoWriteIndcn" pouType="function">
+        <interface>
+          <returnType>
+            <BOOL />
+          </returnType>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-19" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Registers the optional SDO server write callback from a trusted partition.
+ Register I_SdoWrite handlers with RC4X.registerCallback before serving requests.
+ On failure returns FALSE; Variables.g_regSdoWriteIndcn_err_u16 holds the stack error.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT g_regSdoWriteIndcn_l THEN
+	g_regSdoWriteIndcn_err_u16 := bds_canopen_regSdoWriteIndcn(ADR(trampolineSdoWrite));
+	g_regSdoWriteIndcn_l       := BDS_CANOPEN_NO_ERRORS_DU16 = g_regSdoWriteIndcn_err_u16;
+END_IF
+
+regSdoWriteIndcn := g_regSdoWriteIndcn_l;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'analysis' := '-19'}
+/// Registers the optional SDO server write callback from a trusted partition.
+/// Register I_SdoWrite handlers with RC4X.registerCallback before serving requests.
+/// On failure returns FALSE; Variables.g_regSdoWriteIndcn_err_u16 holds the stack error.
+FUNCTION regSdoWriteIndcn : BOOL
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
       <pou name="regSendCanCbk" pouType="function">
         <interface>
           <returnType>
@@ -880,8 +2357,8 @@ END_VAR
         <body>
           <ST>
             <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT g_regSendCanCbk_l THEN
-	g_regSendCanCbkErr_u16 := bds_canopen_regSendCanCbk(ADR(trampolineSendCan));
-	g_regSendCanCbk_l      := bds_canopen_ret_te.BDS_CANOPEN_OK_E = g_regSendCanCbkErr_u16;
+	g_regSendCanCbk_err_u16 := bds_canopen_regSendCanCbk(ADR(trampolineSendCan));
+	g_regSendCanCbk_l       := bds_canopen_ret_te.BDS_CANOPEN_OK_E = g_regSendCanCbk_err_u16;
 END_IF
 
 regSendCanCbk := g_regSendCanCbk_l;
@@ -1040,6 +2517,554 @@ VAR_INPUT
 END_VAR
 VAR
 	tail : RC4X.CANNY.CONS_REG;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="trampolineCnsrEmcy" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <variable name="emcyNum_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="errorReg_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="emcy_ps">
+              <type>
+                <pointer>
+                  <baseType>
+                    <derived name="bds_canopen_emcy_ts" />
+                  </baseType>
+                </pointer>
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regCnsrEmcyIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineCnsrEmcy
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	emcyNum_u8  : USINT;
+	errorReg_u8 : USINT;
+	emcy_ps     : POINTER TO bds_canopen_emcy_ts;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-140" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stack callback registered by regCnsrEmcyIndcn for all CANopen channels.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">fanOutCnsrEmcy(chnl_e, emcyNum_u8, errorReg_u8, emcy_ps);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regCnsrEmcyIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineCnsrEmcy
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	emcyNum_u8  : USINT;
+	errorReg_u8 : USINT;
+	emcy_ps     : POINTER TO bds_canopen_emcy_ts;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="trampolineHeartbeatErr" pouType="function">
+        <interface>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <variable name="nodeId_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="error_e">
+              <type>
+                <derived name="bds_canopen_errorspec_te" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regHeartbeatErrCbk for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineHeartbeatErr
+VAR_INPUT
+	chnl_e    : bds_canopen_Chnl_te;
+	nodeId_u8 : USINT;
+	error_e   : bds_canopen_errorspec_te;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-140" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stack callback registered by regHeartbeatErrCbk for all CANopen channels.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">fanOutHeartbeatErr(chnl_e, nodeId_u8, error_e);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regHeartbeatErrCbk for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineHeartbeatErr
+VAR_INPUT
+	chnl_e    : bds_canopen_Chnl_te;
+	nodeId_u8 : USINT;
+	error_e   : bds_canopen_errorspec_te;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="trampolineNmtStateChange" pouType="function">
+        <interface>
+          <returnType>
+            <BOOL />
+          </returnType>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <variable name="newState_e">
+              <type>
+                <derived name="bds_canopen_nodeState_te" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regNmtStateChangeIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineNmtStateChange : BOOL
+VAR_INPUT
+	chnl_e     : bds_canopen_Chnl_te;
+	newState_e : bds_canopen_nodeState_te;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-140" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stack callback registered by regNmtStateChangeIndcn for all CANopen channels.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">trampolineNmtStateChange := fanOutNmtStateChange(chnl_e, newState_e);
+
+IF newState_e = bds_canopen_nodeState_te.BDS_CANOPEN_OPERATIONAL_E THEN
+	trampolineNmtStateChange := bds_canopen_CallbackStatus(trampolineNmtStateChange);
+END_IF
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regNmtStateChangeIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineNmtStateChange : BOOL
+VAR_INPUT
+	chnl_e     : bds_canopen_Chnl_te;
+	newState_e : bds_canopen_nodeState_te;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="trampolinePdoCnsr" pouType="function">
+        <interface>
+          <returnType>
+            <UINT />
+          </returnType>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <variable name="pdoNum_u16">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="pdoState_e">
+              <type>
+                <derived name="bds_canopen_pdoState_te" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regPdoCnsrIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolinePdoCnsr : UINT
+VAR_INPUT
+	chnl_e     : bds_canopen_Chnl_te;
+	pdoNum_u16 : UINT;
+	pdoState_e : bds_canopen_pdoState_te;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-140" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stack callback registered by regPdoCnsrIndcn for all CANopen channels.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">trampolinePdoCnsr := fanOutPdoCnsr(chnl_e, pdoNum_u16, pdoState_e);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regPdoCnsrIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolinePdoCnsr : UINT
+VAR_INPUT
+	chnl_e     : bds_canopen_Chnl_te;
+	pdoNum_u16 : UINT;
+	pdoState_e : bds_canopen_pdoState_te;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="trampolineResetAppl" pouType="function">
+        <interface>
+          <returnType>
+            <UINT />
+          </returnType>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regResetApplIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineResetAppl : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-140" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stack callback registered by regResetApplIndcn for all CANopen channels.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">trampolineResetAppl := fanOutResetAppl(chnl_e);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regResetApplIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineResetAppl : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="trampolineResetComm" pouType="function">
+        <interface>
+          <returnType>
+            <UINT />
+          </returnType>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regResetCommIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineResetComm : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-140" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stack callback registered by regResetCommIndcn for all CANopen channels.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">trampolineResetComm := fanOutResetComm(chnl_e);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regResetCommIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineResetComm : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="trampolineSdoRead" pouType="function">
+        <interface>
+          <returnType>
+            <derived name="bds_canopen_ret_te" />
+          </returnType>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <variable name="index_u16">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="subIndex_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="sdoNum_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regSdoReadIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineSdoRead : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-140" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stack callback registered by regSdoReadIndcn for all CANopen channels.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">trampolineSdoRead := fanOutSdoRead(chnl_e, index_u16, subIndex_u8, sdoNum_u8);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regSdoReadIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineSdoRead : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="trampolineSdoWrite" pouType="function">
+        <interface>
+          <returnType>
+            <derived name="bds_canopen_ret_te" />
+          </returnType>
+          <inputVars>
+            <variable name="chnl_e">
+              <type>
+                <derived name="bds_canopen_Chnl_te" />
+              </type>
+            </variable>
+            <variable name="index_u16">
+              <type>
+                <UINT />
+              </type>
+            </variable>
+            <variable name="subIndex_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <variable name="sdoNum_u8">
+              <type>
+                <USINT />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regSdoWriteIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineSdoWrite : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+              <Attributes>
+                <Attribute Name="analysis" Value="-140" />
+              </Attributes>
+            </data>
+          </addData>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stack callback registered by regSdoWriteIndcn for all CANopen channels.</xhtml>
+          </documentation>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">trampolineSdoWrite := fanOutSdoWrite(chnl_e, index_u16, subIndex_u8, sdoNum_u8);
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Stack callback registered by regSdoWriteIndcn for all CANopen channels.
+{attribute 'analysis' := '-140'}
+FUNCTION trampolineSdoWrite : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
 END_VAR
 </xhtml>
             </InterfaceAsPlainText>
@@ -1261,7 +3286,7 @@ END_VAR
                 <xhtml xmlns="http://www.w3.org/1999/xhtml"> Node identifier configured for this channel.</xhtml>
               </documentation>
             </variable>
-            <variable name="setNodeErr_u16">
+            <variable name="setNodeId_err_u16">
               <type>
                 <UINT />
               </type>
@@ -1269,7 +3294,7 @@ END_VAR
                 <xhtml xmlns="http://www.w3.org/1999/xhtml"> Result code returned when setting the node identifier.</xhtml>
               </documentation>
             </variable>
-            <variable name="initCommErr_u16">
+            <variable name="initComm_err_u16">
               <type>
                 <UINT />
               </type>
@@ -1277,7 +3302,7 @@ END_VAR
                 <xhtml xmlns="http://www.w3.org/1999/xhtml"> Result code returned when initialising CANopen communication.</xhtml>
               </documentation>
             </variable>
-            <variable name="startErr_u16">
+            <variable name="start_err_u16">
               <type>
                 <UINT />
               </type>
@@ -1307,11 +3332,11 @@ VAR
 	/// Node identifier configured for this channel.
 	nodeId_u8 : USINT;
 	/// Result code returned when setting the node identifier.
-	setNodeErr_u16 : UINT;
+	setNodeId_err_u16 : UINT;
 	/// Result code returned when initialising CANopen communication.
-	initCommErr_u16 : UINT;
+	initComm_err_u16 : UINT;
 	/// Result code returned when starting CANopen communication.
-	startErr_u16 : UINT;
+	start_err_u16 : UINT;
 END_VAR
 </xhtml>
                 </InterfaceAsPlainText>
@@ -1428,10 +3453,10 @@ END_VAR
               </interface>
               <body>
                 <ST>
-                  <xhtml xmlns="http://www.w3.org/1999/xhtml">THIS^.chnl_e    := chnl_e;
-THIS^.nodeId_u8 := nodeId_u8;
-setNodeErr_u16  := bds_canopen_setNodeId(chnl_e, nodeId_u8);
-FB_Init         := BDS_CANOPEN_NO_ERRORS_DU16 = setNodeErr_u16;
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">THIS^.chnl_e      := chnl_e;
+THIS^.nodeId_u8   := nodeId_u8;
+setNodeId_err_u16 := bds_canopen_setNodeId(chnl_e, nodeId_u8);
+FB_Init           := BDS_CANOPEN_NO_ERRORS_DU16 = setNodeId_err_u16;
 </xhtml>
                 </ST>
               </body>
@@ -1510,8 +3535,8 @@ IF NOT regSendCanCbk() THEN
 	RETURN;
 END_IF
 
-initCommErr_u16 := bds_canopen_initComm(chnl_e, maxTime_u8);
-InitComm        := BDS_CANOPEN_NO_ERRORS_DU16 = initCommErr_u16;
+initComm_err_u16 := bds_canopen_initComm(chnl_e, maxTime_u8);
+InitComm         := BDS_CANOPEN_NO_ERRORS_DU16 = initComm_err_u16;
 </xhtml>
                 </ST>
               </body>
@@ -1539,13 +3564,13 @@ END_VAR
 
  This method sends the CANopen boot-up message and makes the node ready for
  communication. Communication must be initialised with see InitComm first.
- The result is stored in startErr_u16.</xhtml>
+ The result is stored in start_err_u16.</xhtml>
                 </documentation>
               </interface>
               <body>
                 <ST>
-                  <xhtml xmlns="http://www.w3.org/1999/xhtml">startErr_u16 := bds_canopen_start(chnl_e);
-Start        := BDS_CANOPEN_NO_ERRORS_DU16 = startErr_u16;
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">start_err_u16 := bds_canopen_start(chnl_e);
+Start         := BDS_CANOPEN_NO_ERRORS_DU16 = start_err_u16;
 </xhtml>
                 </ST>
               </body>
@@ -1554,7 +3579,7 @@ Start        := BDS_CANOPEN_NO_ERRORS_DU16 = startErr_u16;
 ///
 /// This method sends the CANopen boot-up message and makes the node ready for
 /// communication. Communication must be initialised with see InitComm first.
-/// The result is stored in startErr_u16.
+/// The result is stored in start_err_u16.
 METHOD Start : BOOL
 VAR_INPUT
 END_VAR
@@ -1624,11 +3649,11 @@ VAR
 	/// Node identifier configured for this channel.
 	nodeId_u8 : USINT;
 	/// Result code returned when setting the node identifier.
-	setNodeErr_u16 : UINT;
+	setNodeId_err_u16 : UINT;
 	/// Result code returned when initialising CANopen communication.
-	initCommErr_u16 : UINT;
+	initComm_err_u16 : UINT;
 	/// Result code returned when starting CANopen communication.
-	startErr_u16 : UINT;
+	start_err_u16 : UINT;
 END_VAR
 </xhtml>
             </InterfaceAsPlainText>
@@ -3236,8 +5261,115 @@ END_VAR
           <type>
             <BOOL />
           </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> CAN frame transmission callback. Registered by CanNode.InitComm.</xhtml>
+          </documentation>
         </variable>
-        <variable name="g_regSendCanCbkErr_u16">
+        <variable name="g_regSendCanCbk_err_u16">
+          <type>
+            <UINT />
+          </type>
+        </variable>
+        <variable name="g_regHeartbeatErrCbk_l">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Heartbeat monitor callback for remote node events.</xhtml>
+          </documentation>
+        </variable>
+        <variable name="g_regHeartbeatErrCbk_err_u16">
+          <type>
+            <UINT />
+          </type>
+        </variable>
+        <variable name="g_regCnsrEmcyIndcn_l">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Emergency (EMCY) consumer indication.</xhtml>
+          </documentation>
+        </variable>
+        <variable name="g_regCnsrEmcyIndcn_err_u16">
+          <type>
+            <UINT />
+          </type>
+        </variable>
+        <variable name="g_regNmtStateChangeIndcn_l">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Local NMT state change indication, including requests to enter Operational.</xhtml>
+          </documentation>
+        </variable>
+        <variable name="g_regNmtStateChangeIndcn_err_u16">
+          <type>
+            <UINT />
+          </type>
+        </variable>
+        <variable name="g_regResetApplIndcn_l">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> NMT Reset Application indication.</xhtml>
+          </documentation>
+        </variable>
+        <variable name="g_regResetApplIndcn_err_u16">
+          <type>
+            <UINT />
+          </type>
+        </variable>
+        <variable name="g_regResetCommIndcn_l">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> NMT Reset Communication indication.</xhtml>
+          </documentation>
+        </variable>
+        <variable name="g_regResetCommIndcn_err_u16">
+          <type>
+            <UINT />
+          </type>
+        </variable>
+        <variable name="g_regPdoCnsrIndcn_l">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Receive PDO indication after the mapped objects have been updated.</xhtml>
+          </documentation>
+        </variable>
+        <variable name="g_regPdoCnsrIndcn_err_u16">
+          <type>
+            <UINT />
+          </type>
+        </variable>
+        <variable name="g_regSdoReadIndcn_l">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Local SDO server read indication, before the value is sent.</xhtml>
+          </documentation>
+        </variable>
+        <variable name="g_regSdoReadIndcn_err_u16">
+          <type>
+            <UINT />
+          </type>
+        </variable>
+        <variable name="g_regSdoWriteIndcn_l">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Local SDO server write indication, after the new value is written.</xhtml>
+          </documentation>
+        </variable>
+        <variable name="g_regSdoWriteIndcn_err_u16">
           <type>
             <UINT />
           </type>
@@ -3252,19 +5384,654 @@ END_VAR
           </data>
           <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
             <InterfaceAsPlainText>
-              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'analysis' := '-43'}
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Internal registration state for the CANopen stack callbacks, shared across channels.
+/// The corresponding reg... helper owns each pair. The _l flag latches on
+/// successful registration; while FALSE, a later call retries registration.
+/// The _err_u16 field records the last stack registration result, not a handler result.
+/// A zero status alone does not prove that registration has been attempted.
+/// Register application handlers separately with RC4X.registerCallback.
+{attribute 'analysis' := '-43'}
 {attribute 'conditionalshow'}
 {attribute 'conditionalshow' := 'DevMode'}
 {attribute 'hide'}
 VAR_GLOBAL
-	g_regSendCanCbk_l      : BOOL;
-	g_regSendCanCbkErr_u16 : UINT;
+	/// CAN frame transmission callback. Registered by CanNode.InitComm.
+	g_regSendCanCbk_l       : BOOL;
+	g_regSendCanCbk_err_u16 : UINT;
+	/// Heartbeat monitor callback for remote node events.
+	g_regHeartbeatErrCbk_l       : BOOL;
+	g_regHeartbeatErrCbk_err_u16 : UINT;
+	/// Emergency (EMCY) consumer indication.
+	g_regCnsrEmcyIndcn_l       : BOOL;
+	g_regCnsrEmcyIndcn_err_u16 : UINT;
+	/// Local NMT state change indication, including requests to enter Operational.
+	g_regNmtStateChangeIndcn_l       : BOOL;
+	g_regNmtStateChangeIndcn_err_u16 : UINT;
+	/// NMT Reset Application indication.
+	g_regResetApplIndcn_l       : BOOL;
+	g_regResetApplIndcn_err_u16 : UINT;
+	/// NMT Reset Communication indication.
+	g_regResetCommIndcn_l       : BOOL;
+	g_regResetCommIndcn_err_u16 : UINT;
+	/// Receive PDO indication after the mapped objects have been updated.
+	g_regPdoCnsrIndcn_l       : BOOL;
+	g_regPdoCnsrIndcn_err_u16 : UINT;
+	/// Local SDO server read indication, before the value is sent.
+	g_regSdoReadIndcn_l       : BOOL;
+	g_regSdoReadIndcn_err_u16 : UINT;
+	/// Local SDO server write indication, after the new value is written.
+	g_regSdoWriteIndcn_l       : BOOL;
+	g_regSdoWriteIndcn_err_u16 : UINT;
 END_VAR
 </xhtml>
             </InterfaceAsPlainText>
           </data>
         </addData>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Internal registration state for the CANopen stack callbacks, shared across channels.
+ The corresponding reg... helper owns each pair. The _l flag latches on
+ successful registration; while FALSE, a later call retries registration.
+ The _err_u16 field records the last stack registration result, not a handler result.
+ A zero status alone does not prove that registration has been attempted.
+ Register application handlers separately with RC4X.registerCallback.</xhtml>
+        </documentation>
       </globalVars>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_CnsrEmcy">
+        <Methods>
+          <Method name="CnsrEmcyIndcn">
+            <interface>
+              <inputVars>
+                <variable name="chnl_e">
+                  <type>
+                    <derived name="bds_canopen_Chnl_te" />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> CANopen channel receiving the emergency message.</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="emcyNum_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> EMCY consumer number, not the sender's node ID.</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="errorReg_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Error register received in the emergency message.</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="emcy_ps">
+                  <type>
+                    <pointer>
+                      <baseType>
+                        <derived name="bds_canopen_emcy_ts" />
+                      </baseType>
+                    </pointer>
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pointer to the EMCY payload; treat as read-only and copy it if needed after the callback returns.</xhtml>
+                  </documentation>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports a received CANopen emergency message.
+METHOD CnsrEmcyIndcn
+VAR_INPUT
+	/// CANopen channel receiving the emergency message.
+	chnl_e : bds_canopen_Chnl_te;
+	/// EMCY consumer number, not the sender's node ID.
+	emcyNum_u8 : USINT;
+	/// Error register received in the emergency message.
+	errorReg_u8 : USINT;
+	/// Pointer to the EMCY payload; treat as read-only and copy it if needed after the callback returns.
+	emcy_ps : POINTER TO bds_canopen_emcy_ts;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reports a received CANopen emergency message.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports a received CANopen emergency message.
+METHOD CnsrEmcyIndcn
+VAR_INPUT
+	/// CANopen channel receiving the emergency message.
+	chnl_e : bds_canopen_Chnl_te;
+	/// EMCY consumer number, not the sender's node ID.
+	emcyNum_u8 : USINT;
+	/// Error register received in the emergency message.
+	errorReg_u8 : USINT;
+	/// Pointer to the EMCY payload; treat as read-only and copy it if needed after the callback returns.
+	emcy_ps : POINTER TO bds_canopen_emcy_ts;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Application interface for receiving CANopen emergency (EMCY) indications.
+INTERFACE I_CnsrEmcy EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Application interface for receiving CANopen emergency (EMCY) indications.</xhtml>
+        </documentation>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_HeartbeatErr">
+        <Methods>
+          <Method name="HeartbeatErrCbk">
+            <interface>
+              <inputVars>
+                <variable name="chnl_e">
+                  <type>
+                    <derived name="bds_canopen_Chnl_te" />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> CANopen channel monitoring the node.</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="nodeId_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Node ID of the monitored device.</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="error_e">
+                  <type>
+                    <derived name="bds_canopen_errorspec_te" />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Heartbeat monitor event.</xhtml>
+                  </documentation>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports CANopen boot-up, heartbeat start or heartbeat loss for a monitored node.
+METHOD HeartbeatErrCbk
+VAR_INPUT
+	/// CANopen channel monitoring the node.
+	chnl_e : bds_canopen_Chnl_te;
+	/// Node ID of the monitored device.
+	nodeId_u8 : USINT;
+	/// Heartbeat monitor event.
+	error_e : bds_canopen_errorspec_te;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reports CANopen boot-up, heartbeat start or heartbeat loss for a monitored node.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports CANopen boot-up, heartbeat start or heartbeat loss for a monitored node.
+METHOD HeartbeatErrCbk
+VAR_INPUT
+	/// CANopen channel monitoring the node.
+	chnl_e : bds_canopen_Chnl_te;
+	/// Node ID of the monitored device.
+	nodeId_u8 : USINT;
+	/// Heartbeat monitor event.
+	error_e : bds_canopen_errorspec_te;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Application interface for CANopen heartbeat monitoring events.
+INTERFACE I_HeartbeatErr EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Application interface for CANopen heartbeat monitoring events.</xhtml>
+        </documentation>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_NmtStateChange">
+        <Methods>
+          <Method name="NmtStateChangeIndcn">
+            <interface>
+              <returnType>
+                <BOOL />
+              </returnType>
+              <inputVars>
+                <variable name="chnl_e">
+                  <type>
+                    <derived name="bds_canopen_Chnl_te" />
+                  </type>
+                </variable>
+                <variable name="newState_e">
+                  <type>
+                    <derived name="bds_canopen_nodeState_te" />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports a requested local NMT state change.
+/// Return FALSE to veto Operational; the return value is ignored for other states.
+METHOD NmtStateChangeIndcn : BOOL
+VAR_INPUT
+	chnl_e     : bds_canopen_Chnl_te;
+	newState_e : bds_canopen_nodeState_te;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reports a requested local NMT state change.
+ Return FALSE to veto Operational; the return value is ignored for other states.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports a requested local NMT state change.
+/// Return FALSE to veto Operational; the return value is ignored for other states.
+METHOD NmtStateChangeIndcn : BOOL
+VAR_INPUT
+	chnl_e     : bds_canopen_Chnl_te;
+	newState_e : bds_canopen_nodeState_te;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Application interface for a requested local NMT state change.
+INTERFACE I_NmtStateChange EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Application interface for a requested local NMT state change.</xhtml>
+        </documentation>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_PdoCnsr">
+        <Methods>
+          <Method name="PdoCnsrIndcn">
+            <interface>
+              <returnType>
+                <UINT />
+              </returnType>
+              <inputVars>
+                <variable name="chnl_e">
+                  <type>
+                    <derived name="bds_canopen_Chnl_te" />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> CANopen channel of the received PDO.</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="pdoNum_u16">
+                  <type>
+                    <UINT />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> Receive PDO number.</xhtml>
+                  </documentation>
+                </variable>
+                <variable name="pdoState_e">
+                  <type>
+                    <derived name="bds_canopen_pdoState_te" />
+                  </type>
+                  <documentation>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml"> State reported by the PDO consumer.</xhtml>
+                  </documentation>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports an RPDO after the stack updates its mapped objects.
+/// Synchronous RPDOs are processed after the next SYNC.
+/// Return zero on success or a nonzero application status.
+METHOD PdoCnsrIndcn : UINT
+VAR_INPUT
+	/// CANopen channel of the received PDO.
+	chnl_e : bds_canopen_Chnl_te;
+	/// Receive PDO number.
+	pdoNum_u16 : UINT;
+	/// State reported by the PDO consumer.
+	pdoState_e : bds_canopen_pdoState_te;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reports an RPDO after the stack updates its mapped objects.
+ Synchronous RPDOs are processed after the next SYNC.
+ Return zero on success or a nonzero application status.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports an RPDO after the stack updates its mapped objects.
+/// Synchronous RPDOs are processed after the next SYNC.
+/// Return zero on success or a nonzero application status.
+METHOD PdoCnsrIndcn : UINT
+VAR_INPUT
+	/// CANopen channel of the received PDO.
+	chnl_e : bds_canopen_Chnl_te;
+	/// Receive PDO number.
+	pdoNum_u16 : UINT;
+	/// State reported by the PDO consumer.
+	pdoState_e : bds_canopen_pdoState_te;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Application interface for received PDO (RPDO) indications.
+INTERFACE I_PdoCnsr EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Application interface for received PDO (RPDO) indications.</xhtml>
+        </documentation>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_ResetAppl">
+        <Methods>
+          <Method name="ResetApplIndcn">
+            <interface>
+              <returnType>
+                <UINT />
+              </returnType>
+              <inputVars>
+                <variable name="chnl_e">
+                  <type>
+                    <derived name="bds_canopen_Chnl_te" />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports an NMT Reset Application command.
+/// Return zero on success or a nonzero application status.
+METHOD ResetApplIndcn : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reports an NMT Reset Application command.
+ Return zero on success or a nonzero application status.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports an NMT Reset Application command.
+/// Return zero on success or a nonzero application status.
+METHOD ResetApplIndcn : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Application interface for an NMT Reset Application command.
+INTERFACE I_ResetAppl EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Application interface for an NMT Reset Application command.</xhtml>
+        </documentation>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_ResetComm">
+        <Methods>
+          <Method name="ResetCommIndcn">
+            <interface>
+              <returnType>
+                <UINT />
+              </returnType>
+              <inputVars>
+                <variable name="chnl_e">
+                  <type>
+                    <derived name="bds_canopen_Chnl_te" />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports an NMT Reset Communication command.
+/// Return zero on success or a nonzero application status.
+METHOD ResetCommIndcn : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Reports an NMT Reset Communication command.
+ Return zero on success or a nonzero application status.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Reports an NMT Reset Communication command.
+/// Return zero on success or a nonzero application status.
+METHOD ResetCommIndcn : UINT
+VAR_INPUT
+	chnl_e : bds_canopen_Chnl_te;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Application interface for an NMT Reset Communication command.
+INTERFACE I_ResetComm EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Application interface for an NMT Reset Communication command.</xhtml>
+        </documentation>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_SdoRead">
+        <Methods>
+          <Method name="OwnsSdoRead">
+            <interface>
+              <returnType>
+                <BOOL />
+              </returnType>
+              <inputVars>
+                <variable name="chnl_e">
+                  <type>
+                    <derived name="bds_canopen_Chnl_te" />
+                  </type>
+                </variable>
+                <variable name="index_u16">
+                  <type>
+                    <UINT />
+                  </type>
+                </variable>
+                <variable name="subIndex_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Returns TRUE if this handler owns reads of the object on the specified channel.
+/// This check must have no side effects; more than one handler may be queried.
+METHOD OwnsSdoRead : BOOL
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Returns TRUE if this handler owns reads of the object on the specified channel.
+ This check must have no side effects; more than one handler may be queried.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Returns TRUE if this handler owns reads of the object on the specified channel.
+/// This check must have no side effects; more than one handler may be queried.
+METHOD OwnsSdoRead : BOOL
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+          <Method name="SdoReadIndcn">
+            <interface>
+              <returnType>
+                <derived name="bds_canopen_ret_te" />
+              </returnType>
+              <inputVars>
+                <variable name="chnl_e">
+                  <type>
+                    <derived name="bds_canopen_Chnl_te" />
+                  </type>
+                </variable>
+                <variable name="index_u16">
+                  <type>
+                    <UINT />
+                  </type>
+                </variable>
+                <variable name="subIndex_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <variable name="sdoNum_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Runs before the server sends the object value. The handler may refresh the value.
+/// Return BDS_CANOPEN_OK_E to proceed or an error to abort the transfer.
+/// On BDS_CANOPEN_SDO_IND_BUSY_E, finish later with bds_canopen_finishSdoRead
+/// using the same channel and SDO number.
+METHOD SdoReadIndcn : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Runs before the server sends the object value. The handler may refresh the value.
+ Return BDS_CANOPEN_OK_E to proceed or an error to abort the transfer.
+ On BDS_CANOPEN_SDO_IND_BUSY_E, finish later with bds_canopen_finishSdoRead
+ using the same channel and SDO number.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Runs before the server sends the object value. The handler may refresh the value.
+/// Return BDS_CANOPEN_OK_E to proceed or an error to abort the transfer.
+/// On BDS_CANOPEN_SDO_IND_BUSY_E, finish later with bds_canopen_finishSdoRead
+/// using the same channel and SDO number.
+METHOD SdoReadIndcn : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Application handler for reads from the local object dictionary by the SDO server.
+INTERFACE I_SdoRead EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Application handler for reads from the local object dictionary by the SDO server.</xhtml>
+        </documentation>
+        <addData />
+      </Interface>
     </data>
     <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
       <Interface name="I_SdoReq">
@@ -3343,9 +6110,153 @@ END_VAR
       </Interface>
     </data>
     <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
+      <Interface name="I_SdoWrite">
+        <Methods>
+          <Method name="OwnsSdoWrite">
+            <interface>
+              <returnType>
+                <BOOL />
+              </returnType>
+              <inputVars>
+                <variable name="chnl_e">
+                  <type>
+                    <derived name="bds_canopen_Chnl_te" />
+                  </type>
+                </variable>
+                <variable name="index_u16">
+                  <type>
+                    <UINT />
+                  </type>
+                </variable>
+                <variable name="subIndex_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Returns TRUE if this handler owns writes to the object on the specified channel.
+/// This check must have no side effects; more than one handler may be queried.
+METHOD OwnsSdoWrite : BOOL
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Returns TRUE if this handler owns writes to the object on the specified channel.
+ This check must have no side effects; more than one handler may be queried.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Returns TRUE if this handler owns writes to the object on the specified channel.
+/// This check must have no side effects; more than one handler may be queried.
+METHOD OwnsSdoWrite : BOOL
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+          <Method name="SdoWriteIndcn">
+            <interface>
+              <returnType>
+                <derived name="bds_canopen_ret_te" />
+              </returnType>
+              <inputVars>
+                <variable name="chnl_e">
+                  <type>
+                    <derived name="bds_canopen_Chnl_te" />
+                  </type>
+                </variable>
+                <variable name="index_u16">
+                  <type>
+                    <UINT />
+                  </type>
+                </variable>
+                <variable name="subIndex_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <variable name="sdoNum_u8">
+                  <type>
+                    <USINT />
+                  </type>
+                </variable>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                    <InterfaceAsPlainText>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Validates the value after the stack writes it to the local object dictionary.
+/// Return BDS_CANOPEN_OK_E to accept or an error to abort the transfer.
+/// Rexroth documents rollback for numeric values of up to four bytes.
+/// On BDS_CANOPEN_SDO_IND_BUSY_E, finish later with bds_canopen_finishSdoWrite
+/// using the same channel and SDO number.
+METHOD SdoWriteIndcn : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
+END_VAR
+</xhtml>
+                    </InterfaceAsPlainText>
+                  </data>
+                </addData>
+              </inputVars>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Validates the value after the stack writes it to the local object dictionary.
+ Return BDS_CANOPEN_OK_E to accept or an error to abort the transfer.
+ Rexroth documents rollback for numeric values of up to four bytes.
+ On BDS_CANOPEN_SDO_IND_BUSY_E, finish later with bds_canopen_finishSdoWrite
+ using the same channel and SDO number.</xhtml>
+              </documentation>
+            </interface>
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Validates the value after the stack writes it to the local object dictionary.
+/// Return BDS_CANOPEN_OK_E to accept or an error to abort the transfer.
+/// Rexroth documents rollback for numeric values of up to four bytes.
+/// On BDS_CANOPEN_SDO_IND_BUSY_E, finish later with bds_canopen_finishSdoWrite
+/// using the same channel and SDO number.
+METHOD SdoWriteIndcn : bds_canopen_ret_te
+VAR_INPUT
+	chnl_e      : bds_canopen_Chnl_te;
+	index_u16   : UINT;
+	subIndex_u8 : USINT;
+	sdoNum_u8   : USINT;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+            <addData />
+          </Method>
+        </Methods>
+        <Inheritance>
+          <Extends>__SYSTEM.IQueryInterface</Extends>
+        </Inheritance>
+        <InterfaceAsPlainText>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Application handler for writes to the local object dictionary by the SDO server.
+INTERFACE I_SdoWrite EXTENDS __SYSTEM.IQueryInterface
+</xhtml>
+        </InterfaceAsPlainText>
+        <documentation>
+          <xhtml xmlns="http://www.w3.org/1999/xhtml"> Application handler for writes to the local object dictionary by the SDO server.</xhtml>
+        </documentation>
+        <addData />
+      </Interface>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/interface" handleUnknown="implementation">
       <Interface name="I_SendCan">
         <Methods>
-          <Method name="SendCanCallback">
+          <Method name="SendCanCbk">
             <interface>
               <returnType>
                 <BOOL />
@@ -3392,7 +6303,7 @@ END_VAR
                     <InterfaceAsPlainText>
                       <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Sends a CANopen frame on the indicated channel.
 /// Return TRUE to stop fan-out to further handlers, or FALSE to continue.
-METHOD SendCanCallback : BOOL
+METHOD SendCanCbk : BOOL
 VAR_INPUT
 	/// CANopen channel requesting transmission.
 	chnl_e : bds_canopen_Chnl_te;
@@ -3416,7 +6327,7 @@ END_VAR
             <InterfaceAsPlainText>
               <xhtml xmlns="http://www.w3.org/1999/xhtml">/// Sends a CANopen frame on the indicated channel.
 /// Return TRUE to stop fan-out to further handlers, or FALSE to continue.
-METHOD SendCanCallback : BOOL
+METHOD SendCanCbk : BOOL
 VAR_INPUT
 	/// CANopen channel requesting transmission.
 	chnl_e : bds_canopen_Chnl_te;
@@ -3457,8 +6368,8 @@ INTERFACE I_SendCan EXTENDS __SYSTEM.IQueryInterface
           <PlaceholderRedirection Placeholder="SysCpuHandling" Redirection="SysCpuHandling, 3.5.17.0 (System)" />
           <PlaceholderRedirection Placeholder="CAA MemBlockMan" Redirection="CAA Memory Block Manager Extern, 3.5.18.0 (CAA Technical Workgroup)" />
           <PlaceholderRedirection Placeholder="SysSem Implementation" Redirection="SysSem Implementation, 3.5.17.0 (System)" />
-          <PlaceholderRedirection Placeholder="RexrothController4X" Redirection="Rexroth Controller RC4x Library, 0.2.1.45 (Roy Ratcliffe)" />
-          <PlaceholderRedirection Placeholder="CannyIEC" Redirection="CannyIEC Library, 0.6.0.12 (Roy Ratcliffe)" />
+          <PlaceholderRedirection Placeholder="RexrothController4X" Redirection="Rexroth Controller RC4x Library, 0.3.1.0 (Roy Ratcliffe)" />
+          <PlaceholderRedirection Placeholder="CannyIEC" Redirection="CannyIEC Library, 0.7.0.0 (Roy Ratcliffe)" />
           <PlaceholderRedirection Placeholder="CAA Callback" Redirection="CAA Callback Extern, 3.5.17.0 (CAA Technical Workgroup)" />
         </PlaceholderRedirections>
         <addData />
