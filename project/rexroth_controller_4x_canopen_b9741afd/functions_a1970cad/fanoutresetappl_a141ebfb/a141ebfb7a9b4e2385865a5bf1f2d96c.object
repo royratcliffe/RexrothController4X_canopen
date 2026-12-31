@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)fanOutResetAppl := BDS_CANOPEN_NO_ERRORS_DU16;\n\nWHILE RC4X.callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) <> 0)) THEN\n\t\tresult := itf.ResetApplIndcn(chnl_e);\n\n\t\tIF fanOutResetAppl = BDS_CANOPEN_NO_ERRORS_DU16 THEN\n\t\t\tfanOutResetAppl := result;\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n",
+                  "TextBlobForSerialisation": "(string)fanOutResetAppl := BDS_CANOPEN_NO_ERRORS_DU16;\n\nWHILE RC4X.callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) <> 0)) THEN\n\t\terr_u16 := itf.ResetApplIndcn(chnl_e);\n\n\t\tIF err_u16 <> BDS_CANOPEN_NO_ERRORS_DU16 THEN\n\t\t\tfanOutResetAppl := err_u16;\n\t\t\tEXIT;\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n",
                   "LineInfoPersistence": "(string)a141ebfb-7a9b-4e23-8586-5a5bf1f2d96c_Impl_LineIds"
                 }
               }
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Notifies all matching I_ResetAppl handlers. Returns the first nonzero status, or zero.\n/// Zero flags match all channels; otherwise bit chnl_e selects the channel.\nFUNCTION fanOutResetAppl : UINT\nVAR_INPUT\n\tchnl_e : bds_canopen_Chnl_te;\nEND_VAR\nVAR\n\topaque   : USINT := 0;\n\titfHas   : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf      : I_ResetAppl;\n\tresult   : UINT;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Notifies all matching I_ResetAppl handlers. Returns the first nonzero status, or zero.\n/// Zero flags match all channels; otherwise bit chnl_e selects the channel.\nFUNCTION fanOutResetAppl : UINT\nVAR_INPUT\n\tchnl_e : bds_canopen_Chnl_te;\nEND_VAR\nVAR\n\topaque   : USINT := 0;\n\titfHas   : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf      : I_ResetAppl;\n\terr_u16  : UINT;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)a141ebfb-7a9b-4e23-8586-5a5bf1f2d96c_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)420",
+          "UniqueIdGenerator": "(string)434",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

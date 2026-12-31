@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)fanOutNmtStateChange := TRUE;\n\nWHILE RC4X.callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) <> 0)) THEN\n\t\tresult := itf.NmtStateChangeIndcn(chnl_e, newState_e);\n\n\t\tIF newState_e = bds_canopen_nodeState_te.BDS_CANOPEN_OPERATIONAL_E AND NOT result THEN\n\t\t\tfanOutNmtStateChange := FALSE;\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n",
+                  "TextBlobForSerialisation": "(string)fanOutNmtStateChange := TRUE;\n\nWHILE RC4X.callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO\n\tIF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) <> 0)) THEN\n\t\terr_l := itf.NmtStateChangeIndcn(chnl_e, newState_e);\n\n\t\tIF newState_e = bds_canopen_nodeState_te.BDS_CANOPEN_OPERATIONAL_E AND NOT err_l THEN\n\t\t\tfanOutNmtStateChange := FALSE;\n\t\t\tEXIT;\n\t\tEND_IF\n\tEND_IF\nEND_WHILE\n",
                   "LineInfoPersistence": "(string)2ab37b68-ea8c-4eac-8db6-a690e0db629c_Impl_LineIds"
                 }
               }
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Notifies registered I_NmtStateChange handlers before the local NMT state changes.\n/// A handler with zero registration flags matches every channel. Otherwise, the\n/// bit at position chnl_e (zero-based) must be set in the handler's flags.\n///\n/// For an Operational request, returns FALSE if any matching handler returns\n/// FALSE. All matching handlers are notified even after a veto. Returns TRUE\n/// if no handler matches, or for any other target state regardless of handler results.\n/// The trampoline passes the Operational decision to bds_canopen_CallbackStatus.\nFUNCTION fanOutNmtStateChange : BOOL\nVAR_INPUT\n\t/// CANopen channel of the local node.\n\tchnl_e : bds_canopen_Chnl_te;\n\t/// Requested NMT state, not the current state.\n\tnewState_e : bds_canopen_nodeState_te;\nEND_VAR\nVAR\n\topaque   : USINT := 0;\n\titfHas   : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf      : I_NmtStateChange;\n\tresult   : BOOL;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Notifies registered I_NmtStateChange handlers before the local NMT state changes.\n/// A handler with zero registration flags matches every channel. Otherwise, the\n/// bit at position chnl_e (zero-based) must be set in the handler's flags.\n///\n/// For an Operational request, returns FALSE if any matching handler returns\n/// FALSE. All matching handlers are notified even after a veto. Returns TRUE\n/// if no handler matches, or for any other target state regardless of handler results.\n/// The trampoline passes the Operational decision to bds_canopen_CallbackStatus.\nFUNCTION fanOutNmtStateChange : BOOL\nVAR_INPUT\n\t/// CANopen channel of the local node.\n\tchnl_e : bds_canopen_Chnl_te;\n\t/// Requested NMT state, not the current state.\n\tnewState_e : bds_canopen_nodeState_te;\nEND_VAR\nVAR\n\topaque   : USINT := 0;\n\titfHas   : __SYSTEM.IQueryInterface;\n\tflagsHas : BYTE;\n\titf      : I_NmtStateChange;\n\terr_l    : BOOL;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)2ab37b68-ea8c-4eac-8db6-a690e0db629c_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)457",
+          "UniqueIdGenerator": "(string)491",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

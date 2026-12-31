@@ -62,7 +62,7 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)trampolineNmtStateChange := fanOutNmtStateChange(chnl_e, newState_e);\n\nIF newState_e = bds_canopen_nodeState_te.BDS_CANOPEN_OPERATIONAL_E THEN\n\ttrampolineNmtStateChange := bds_canopen_CallbackStatus(trampolineNmtStateChange);\nEND_IF\n",
+                  "TextBlobForSerialisation": "(string)trampolineNmtStateChange := fanOutNmtStateChange(chnl_e, newState_e);\n\nIF newState_e = bds_canopen_nodeState_te.BDS_CANOPEN_OPERATIONAL_E THEN\n\ttrampolineNmtStateChange := bds_canopen_CallbackStatus(nmtStateChange_l);\nEND_IF\n",
                   "LineInfoPersistence": "(string)19b3bb03-4476-4f9a-8625-b46f8e1a4b76_Impl_LineIds"
                 }
               }
@@ -74,13 +74,13 @@
               "TextDocument": {
                 "@Type": "f3878285",
                 "@Value": {
-                  "TextBlobForSerialisation": "(string)/// Stack callback registered by regNmtStateChangeIndcn for all CANopen channels.\n{attribute 'analysis' := '-140'}\nFUNCTION trampolineNmtStateChange : BOOL\nVAR_INPUT\n\tchnl_e     : bds_canopen_Chnl_te;\n\tnewState_e : bds_canopen_nodeState_te;\nEND_VAR\n",
+                  "TextBlobForSerialisation": "(string)/// Stack callback registered by regNmtStateChangeIndcn for all CANopen channels.\n{attribute 'analysis' := '-140'}\nFUNCTION trampolineNmtStateChange : BOOL\nVAR_INPUT\n\tchnl_e     : bds_canopen_Chnl_te;\n\tnewState_e : bds_canopen_nodeState_te;\nEND_VAR\nVAR\n\tnmtStateChange_l : BOOL;\nEND_VAR\n",
                   "LineInfoPersistence": "(string)19b3bb03-4476-4f9a-8625-b46f8e1a4b76_Decl_LineIds"
                 }
               }
             }
           },
-          "UniqueIdGenerator": "(string)578",
+          "UniqueIdGenerator": "(string)590",
           "POULevel": {
             "@Type": "8e575c5b:Enum",
             "@Value": "Standard"

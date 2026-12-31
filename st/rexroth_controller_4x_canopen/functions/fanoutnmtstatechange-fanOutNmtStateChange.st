@@ -19,7 +19,7 @@ VAR
 	itfHas   : __SYSTEM.IQueryInterface;
 	flagsHas : BYTE;
 	itf      : I_NmtStateChange;
-	result   : BOOL;
+	err_l    : BOOL;
 END_VAR
 
 (* --- Implementation --- *)
@@ -27,10 +27,11 @@ fanOutNmtStateChange := TRUE;
 
 WHILE RC4X.callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO
 	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) <> 0)) THEN
-		result := itf.NmtStateChangeIndcn(chnl_e, newState_e);
+		err_l := itf.NmtStateChangeIndcn(chnl_e, newState_e);
 
-		IF newState_e = bds_canopen_nodeState_te.BDS_CANOPEN_OPERATIONAL_E AND NOT result THEN
+		IF newState_e = bds_canopen_nodeState_te.BDS_CANOPEN_OPERATIONAL_E AND NOT err_l THEN
 			fanOutNmtStateChange := FALSE;
+			EXIT;
 		END_IF
 	END_IF
 END_WHILE

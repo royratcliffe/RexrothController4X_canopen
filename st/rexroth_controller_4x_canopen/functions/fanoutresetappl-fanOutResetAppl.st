@@ -10,7 +10,7 @@ VAR
 	itfHas   : __SYSTEM.IQueryInterface;
 	flagsHas : BYTE;
 	itf      : I_ResetAppl;
-	result   : UINT;
+	err_u16  : UINT;
 END_VAR
 
 (* --- Implementation --- *)
@@ -18,10 +18,11 @@ fanOutResetAppl := BDS_CANOPEN_NO_ERRORS_DU16;
 
 WHILE RC4X.callbackFanoutHasNext(opaque, itf => itfHas, flags => flagsHas) DO
 	IF __QUERYINTERFACE(itfHas, itf) AND (flagsHas = 0 OR ((flagsHas AND SHL(1, TO_USINT(chnl_e))) <> 0)) THEN
-		result := itf.ResetApplIndcn(chnl_e);
+		err_u16 := itf.ResetApplIndcn(chnl_e);
 
-		IF fanOutResetAppl = BDS_CANOPEN_NO_ERRORS_DU16 THEN
-			fanOutResetAppl := result;
+		IF err_u16 <> BDS_CANOPEN_NO_ERRORS_DU16 THEN
+			fanOutResetAppl := err_u16;
+			EXIT;
 		END_IF
 	END_IF
 END_WHILE
